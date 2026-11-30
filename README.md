@@ -134,6 +134,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - Python: [run_forever_recursive.py](https://thinkcompute.github.io/run_forever_recursive.py), [multiplication.py](https://thinkcompute.github.io/multiplication.py)
     - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=b6f3d6eb-1ea6-4c15-ba95-b50d0088882e&instance=Virtuale) (accessible using UNIBO credentials)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/58), [2](https://github.com/comp-data/2026-2027/issues/59), [3](https://github.com/comp-data/2026-2027/issues/60), [4](https://github.com/comp-data/2026-2027/issues/61)
+    - solutions: [1](https://thinkcompute.github.io/part-2-exercises.html#part-2-ex-37), [2](https://thinkcompute.github.io/part-2-exercises.html#part-2-ex-38), [3](https://thinkcompute.github.io/part-2-exercises.html#part-2-ex-39), [4](https://thinkcompute.github.io/part-2-exercises.html#part-2-ex-40)
     <hr />
 15. [27/11/26, *lab*] Laboratory: 6th Lesson
     - book chapter: [HTML](https://thinkcompute.github.io/lab-06.html), all parts
@@ -141,7 +142,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     <hr />
 16. [30/11/26, *the*] Divide and conquer algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/09-divide-and-conquer.html)
-    - slides: [lecture](https://thinkcompute.github.io/09-slides-divide-and-conquer.html)
+    - slides: [communications](https://comp-data.github.io/2026-2027/slides/09%20-%20Divide%20and%20conquer%20algorithms.html), [lecture](https://thinkcompute.github.io/09-slides-divide-and-conquer.html)
     - Python: [immutable_values.py](https://thinkcompute.github.io/immutable_values.py), [mutable_values.py](https://thinkcompute.github.io/mutable_values.py), [immutable_and_mutable_variables.py](https://thinkcompute.github.io/immutable_and_mutable_variables.py), [merge.py](https://thinkcompute.github.io/merge.py), [merge_sort.py](https://thinkcompute.github.io/merge_sort.py)
     <hr />
 17. [02/12/26, *lab*] Laboratory: 7th Lesson
