@@ -144,6 +144,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - book chapter: [HTML](https://thinkcompute.github.io/09-divide-and-conquer.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/09%20-%20Divide%20and%20conquer%20algorithms.html), [lecture](https://thinkcompute.github.io/09-slides-divide-and-conquer.html)
     - Python: [immutable_values.py](https://thinkcompute.github.io/immutable_values.py), [mutable_values.py](https://thinkcompute.github.io/mutable_values.py), [immutable_and_mutable_variables.py](https://thinkcompute.github.io/immutable_and_mutable_variables.py), [merge.py](https://thinkcompute.github.io/merge.py), [merge_sort.py](https://thinkcompute.github.io/merge_sort.py)
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=e23f62ba-1572-4f7f-892a-b51200881853&instance=Virtuale) (accessible using UNIBO credentials)
     <hr />
 17. [02/12/26, *lab*] Laboratory: 7th Lesson
     - book chapter: [HTML](https://thinkcompute.github.io/lab-07.html), all parts
@@ -173,7 +174,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/14%20-%20Greedy%20algorithms.html), [lecture](https://thinkcompute.github.io/14-slides-greedy.html)
     - Python: [line_wrap.py](https://thinkcompute.github.io/line_wrap.py)
     <hr />
-23. [17/12/26, *wor*] Workshop
+23. [18/12/26, *wor*] Workshop
     <hr />
 
 
@@ -210,7 +211,7 @@ TODO
   <tr><td>11/12/26</td><td>09:00-11:00</td><td>Backtracking algorithms</td></tr>
   <tr><td>14/12/26</td><td>09:00-11:00</td><td>Organising information: graphs</td></tr>
   <tr><td>16/12/26</td><td>09:00-11:00</td><td>Greedy algorithms</td></tr>
-  <tr><td>17/12/26</td><td>09:00-11:00</td><td>Workshop</td></tr>
+  <tr><td>18/12/26</td><td>09:00-12:00</td><td>Workshop</td></tr>
 </table>
 
 
