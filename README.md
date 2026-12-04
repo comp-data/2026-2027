@@ -146,13 +146,14 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - Python: [immutable_values.py](https://thinkcompute.github.io/immutable_values.py), [mutable_values.py](https://thinkcompute.github.io/mutable_values.py), [immutable_and_mutable_variables.py](https://thinkcompute.github.io/immutable_and_mutable_variables.py), [merge.py](https://thinkcompute.github.io/merge.py), [merge_sort.py](https://thinkcompute.github.io/merge_sort.py)
     - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=e23f62ba-1572-4f7f-892a-b51200881853&instance=Virtuale) (accessible using UNIBO credentials)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/62), [2](https://github.com/comp-data/2026-2027/issues/63), [3](64), [4](https://github.com/comp-data/2026-2027/issues/65), [5](https://github.com/comp-data/2026-2027/issues/66), [6](https://github.com/comp-data/2026-2027/issues/67), [7](https://github.com/comp-data/2026-2027/issues/68)
+    - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-1), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-2), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-3), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-4), [5](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-5), [6](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-6), [7](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-7)
     <hr />
 17. [02/12/26, *lab*] Laboratory: 7th Lesson
     - book chapter: [HTML](https://thinkcompute.github.io/lab-07.html), all parts
     <hr />
 18. [04/12/26, *the*] Dynamic programming algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/10-dynamic-programming.html)
-    - slides: [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [lecture](https://thinkcompute.github.io/10-slides-dynamic-programming.html)
+    - slides: [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [lecture](https://thinkcompute.github.io/10-slides-dynamic-programming.html)
     - Python: [fib_dc.py](https://thinkcompute.github.io/fib_dc.py), [fib_dp.py](https://thinkcompute.github.io/fib_dp.py)
     <hr />
 19. [09/12/26, *the*] Organising information: trees
