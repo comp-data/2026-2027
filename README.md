@@ -149,7 +149,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-1), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-2), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-3), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-4), [5](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-5), [6](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-6), [7](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-7)
     <hr />
 17. [02/12/26, *lab*] Laboratory: 7th Lesson
-    - book chapter: [HTML](https://thinkcompute.github.io/lab-07.html), all parts
+    - book chapter: [HTML](https://thinkcompute.github.io/lab-13.html), all parts
     - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=0d52053b-1f10-4185-b65a-b515009faa21&instance=Virtuale) (accessible using UNIBO credentials)
     <hr />
 18. [04/12/26, *the*] Dynamic programming algorithms
