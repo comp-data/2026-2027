@@ -153,7 +153,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     <hr />
 18. [04/12/26, *the*] Dynamic programming algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/10-dynamic-programming.html)
-    - slides: [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [lecture](https://thinkcompute.github.io/10-slides-dynamic-programming.html)
+    - slides: [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [lecture](https://thinkcompute.github.io/10-slides-dynamic-programming.html)
     - Python: [fib_dc.py](https://thinkcompute.github.io/fib_dc.py), [fib_dp.py](https://thinkcompute.github.io/fib_dp.py)
     <hr />
 19. [09/12/26, *the*] Organising information: trees
