@@ -150,11 +150,14 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     <hr />
 17. [02/12/26, *lab*] Laboratory: 7th Lesson
     - book chapter: [HTML](https://thinkcompute.github.io/lab-07.html), all parts
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=0d52053b-1f10-4185-b65a-b515009faa21&instance=Virtuale) (accessible using UNIBO credentials)
     <hr />
 18. [04/12/26, *the*] Dynamic programming algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/10-dynamic-programming.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/10%20-%20Dynamic%20programming%20algorithms.html), [lecture](https://thinkcompute.github.io/10-slides-dynamic-programming.html)
     - Python: [fib_dc.py](https://thinkcompute.github.io/fib_dc.py), [fib_dp.py](https://thinkcompute.github.io/fib_dp.py)
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=a4492aa3-3d41-468d-ba01-b5160092699c&instance=Virtuale) (accessible using UNIBO credentials)
+    - exercises: [1](https://github.com/comp-data/2026-2027/issues/69), [2](https://github.com/comp-data/2026-2027/issues/70), [3](https://github.com/comp-data/2026-2027/issues/71), [4](https://github.com/comp-data/2026-2027/issues/72)
     <hr />
 19. [09/12/26, *the*] Organising information: trees
     - book chapter: [HTML](https://thinkcompute.github.io/11-trees.html)
