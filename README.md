@@ -158,11 +158,13 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - Python: [fib_dc.py](https://thinkcompute.github.io/fib_dc.py), [fib_dp.py](https://thinkcompute.github.io/fib_dp.py)
     - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=a4492aa3-3d41-468d-ba01-b5160092699c&instance=Virtuale) (accessible using UNIBO credentials)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/69), [2](https://github.com/comp-data/2026-2027/issues/70), [3](https://github.com/comp-data/2026-2027/issues/71), [4](https://github.com/comp-data/2026-2027/issues/72)
+    - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-8), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-9), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-10), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-11)
     <hr />
 19. [09/12/26, *the*] Organising information: trees
     - book chapter: [HTML](https://thinkcompute.github.io/11-trees.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/11%20-%20Organising%20information%20-%20trees.html), [lecture](https://thinkcompute.github.io/11-slides-trees.html)
     - Python: [tree_instructions.py](https://thinkcompute.github.io/tree_instructions.py)
+    - exercises: [1](https://github.com/comp-data/2026-2027/issues/73), [2](https://github.com/comp-data/2026-2027/issues/74), [3](https://github.com/comp-data/2026-2027/issues/75), [4](https://github.com/comp-data/2026-2027/issues/76), [5](https://github.com/comp-data/2026-2027/issues/77)
     <hr />
 20. [11/12/26, *the*] Backtracking algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/12-backtracking.html)
