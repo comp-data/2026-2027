@@ -165,6 +165,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/11%20-%20Organising%20information%20-%20trees.html), [lecture](https://thinkcompute.github.io/11-slides-trees.html)
     - Python: [tree_instructions.py](https://thinkcompute.github.io/tree_instructions.py)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/73), [2](https://github.com/comp-data/2026-2027/issues/74), [3](https://github.com/comp-data/2026-2027/issues/75), [4](https://github.com/comp-data/2026-2027/issues/76), [5](https://github.com/comp-data/2026-2027/issues/77)
+    - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-12), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-13), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-14), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-15), [5](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-16)
     <hr />
 20. [11/12/26, *the*] Backtracking algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/12-backtracking.html)
