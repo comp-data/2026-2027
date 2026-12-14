@@ -164,6 +164,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - book chapter: [HTML](https://thinkcompute.github.io/11-trees.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/11%20-%20Organising%20information%20-%20trees.html), [lecture](https://thinkcompute.github.io/11-slides-trees.html)
     - Python: [tree_instructions.py](https://thinkcompute.github.io/tree_instructions.py)
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=ca86511d-9b67-4159-bdb0-b51b00888ddc&instance=Virtuale) (accessible using UNIBO credentials)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/73), [2](https://github.com/comp-data/2026-2027/issues/74), [3](https://github.com/comp-data/2026-2027/issues/75), [4](https://github.com/comp-data/2026-2027/issues/76), [5](https://github.com/comp-data/2026-2027/issues/77)
     - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-12), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-13), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-14), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-15), [5](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-16)
     <hr />
@@ -171,6 +172,8 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - book chapter: [HTML](https://thinkcompute.github.io/12-backtracking.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/12%20-%20Backtracking%20algorithms.html), [lecture](https://thinkcompute.github.io/12-slides-backtracking.html)
     - Python: [peg_solitaire.py](https://thinkcompute.github.io/peg_solitaire.py)
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=c1947e2a-304b-4807-9b47-b51d00889553&instance=Virtuale) (accessible using UNIBO credentials)
+    - exercises: [1](https://github.com/comp-data/2026-2027/issues/78), [2](https://github.com/comp-data/2026-2027/issues/79), [3](https://github.com/comp-data/2026-2027/issues/80), [4](https://github.com/comp-data/2026-2027/issues/81)
     <hr />
 21. [14/12/26, *the*] Organising information: graphs
     - book chapter: [HTML](https://thinkcompute.github.io/13-graphs.html)
