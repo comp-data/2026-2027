@@ -192,6 +192,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - book chapter: [HTML](https://thinkcompute.github.io/14-greedy.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/14%20-%20Greedy%20algorithms.html), [lecture](https://thinkcompute.github.io/14-slides-greedy.html)
     - Python: [line_wrap.py](https://thinkcompute.github.io/line_wrap.py)
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=93c8cb9d-cbe8-4881-9afd-b52200a47fc2&instance=Virtuale) (accessible using UNIBO credentials)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/87), [2](https://github.com/comp-data/2026-2027/issues/88), [3](https://github.com/comp-data/2026-2027/issues/89)
     - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-26), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-27), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-28)
     <hr />
