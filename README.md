@@ -174,19 +174,26 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - Python: [peg_solitaire.py](https://thinkcompute.github.io/peg_solitaire.py)
     - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=c1947e2a-304b-4807-9b47-b51d00889553&instance=Virtuale) (accessible using UNIBO credentials)
     - exercises: [1](https://github.com/comp-data/2026-2027/issues/78), [2](https://github.com/comp-data/2026-2027/issues/79), [3](https://github.com/comp-data/2026-2027/issues/80), [4](https://github.com/comp-data/2026-2027/issues/81)
+    - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-17), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-18), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-19), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-20)
     <hr />
 21. [14/12/26, *the*] Organising information: graphs
     - book chapter: [HTML](https://thinkcompute.github.io/13-graphs.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/13%20-%20Organising%20information%20-%20graphs.html), [lecture](https://thinkcompute.github.io/13-slides-graphs.html)
     - Python: [graph_instructions.py](https://thinkcompute.github.io/graph_instructions.py), [multigraph_instructions.py](https://thinkcompute.github.io/multigraph_instructions.py), [graph_attribute_instructions.py](https://thinkcompute.github.io/graph_attribute_instructions.py)
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=cfa17217-866a-4f64-80d1-b5200088f7c4&instance=Virtuale) (accessible using UNIBO credentials)
+    - exercises: [1](https://github.com/comp-data/2026-2027/issues/82), [2](https://github.com/comp-data/2026-2027/issues/83), [3](https://github.com/comp-data/2026-2027/issues/84), [4](https://github.com/comp-data/2026-2027/issues/85), [4](https://github.com/comp-data/2026-2027/issues/86)
+    - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-21), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-22), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-23), [4](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-24), [5](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-25)
     <hr />
 22. [15/12/26, *lab*] Laboratory: 8th Lesson
     - book chapter: [HTML](https://thinkcompute.github.io/lab-07.html), all parts
+    - video: [UNIBO Virtuale](https://unibo.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=8a8dfb82-b4ac-4913-81e5-b52100880854&instance=Virtuale) (accessible using UNIBO credentials)
     <hr />
 23. [16/12/26, *the*] Greedy algorithms
     - book chapter: [HTML](https://thinkcompute.github.io/14-greedy.html)
     - slides: [communications](https://comp-data.github.io/2026-2027/slides/14%20-%20Greedy%20algorithms.html), [lecture](https://thinkcompute.github.io/14-slides-greedy.html)
     - Python: [line_wrap.py](https://thinkcompute.github.io/line_wrap.py)
+    - exercises: [1](https://github.com/comp-data/2026-2027/issues/87), [2](https://github.com/comp-data/2026-2027/issues/88), [3](https://github.com/comp-data/2026-2027/issues/89)
+    - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-26), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-27), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-28)
     <hr />
 24. [18/12/26, *wor*] Workshop
     <hr />
