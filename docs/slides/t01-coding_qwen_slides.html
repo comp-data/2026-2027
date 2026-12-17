@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ollama + Python · 60 minutes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&gt;_</text></svg>">
+
+
+
+<style>
+
+:root{
+  --paper:#F3F5F9; --panel:#FFFFFF; --ink:#14203B; --muted:#56617A; --rule:#CDD4E2;
+  --link:#1A4FD6; --visited:#6A2BA3; --code:#E7ECF5; --tint:#DCE5FB;
+  --ok:#1E7F4F; --okbg:#E3F3EA; --warn:#A86200; --warnbg:#FFF1DC; --err:#B3261E; --errbg:#FBE7E5;
+  --termbg:#14203B; --termink:#E6ECF7; --termp:#8FB0FF; --termd:#8C97AE; --termo:#C9D3E6;
+  --letter:#FBF8F1; --letterink:#2B2620;
+  --hl-date:#FFE08A; --hl-place:#BFE3CB; --hl-person:#D6CCF2;
+  --sans:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --cond:"IBM Plex Sans Condensed","Arial Narrow","IBM Plex Sans",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:#DDE3EE;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+button{font-family:inherit}
+
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:48px 72px 92px;display:none;flex-direction:column}
+.slide > .term,.slide > pre,.slide > .kick,.slide > h2{flex-shrink:0}
+.slide.active{display:flex;animation:slideIn .35s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.f{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+.f.shown{opacity:1;transform:none}
+.f.fx{transform:translateX(-14px)} .f.fx.shown{transform:none}
+.f.fz{transform:scale(.6)} .f.fz.shown{transform:none}
+
+
+.slide h2{font-family:var(--cond);font-weight:600;font-size:44px;line-height:1.1;margin:0 0 24px;letter-spacing:-.01em;max-width:26ch;text-wrap:balance}
+.slide h3{font-family:var(--cond);font-weight:600;font-size:24px;margin:0 0 10px}
+.slide p,.slide li{font-size:22px;line-height:1.5;margin:0 0 14px;max-width:62ch}
+.slide ul,.slide ol{margin:0 0 14px;padding-left:1.2em}
+.slide li{margin-bottom:8px}
+.lead{font-size:26px!important;line-height:1.45!important}
+.kick{font-family:var(--mono);font-size:15px;color:var(--muted);margin:0 0 10px!important;letter-spacing:.02em}
+.muted{color:var(--muted)} strong,b{font-weight:600}
+.note{font-size:17px!important;color:var(--muted);line-height:1.45!important}
+code,.mono{font-family:var(--mono);font-size:.88em}
+p code,li code,td code,h3 code{background:var(--code);padding:1px 6px;border-radius:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;flex:1;min-height:0}
+.cols.wl{grid-template-columns:1.3fr 1fr} .cols.wr{grid-template-columns:1fr 1.3fr}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.box{border:2px solid var(--ink);padding:16px 20px;background:var(--panel)}
+.box p,.box li{font-size:19px}
+.box h3{margin-bottom:6px}
+.term-card{border-top:3px solid var(--ink);padding-top:12px}
+.term-card p,.term-card li{font-size:19px}
+.ask{border-left:6px solid var(--link);background:var(--panel);padding:12px 20px;margin-top:auto;margin-bottom:4px}
+.ask p{margin:0!important;font-size:21px!important;max-width:none!important}
+.ask b.l{font-family:var(--cond);color:var(--link);font-size:18px;display:block;margin-bottom:2px}
+.ask.warn{border-left-color:var(--warn)} .ask.warn b.l{color:var(--warn)}
+.ask.ok{border-left-color:var(--ok)} .ask.ok b.l{color:var(--ok)}
+.ask.err{border-left-color:var(--err)} .ask.err b.l{color:var(--err)}
+.src{position:absolute;left:72px;bottom:58px;font-size:14px!important;color:var(--muted);margin:0!important;max-width:1100px!important}
+table{border-collapse:collapse;width:100%;font-size:19px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--cond);font-weight:600;font-size:18px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--err);font-weight:600}
+.kbd{font-family:var(--mono);border:2px solid var(--ink);border-bottom-width:4px;padding:1px 8px;border-radius:4px;font-size:.85em;background:var(--panel)}
+.tag{display:inline-block;font-family:var(--cond);font-weight:600;font-size:14px;padding:1px 9px;border-radius:10px;border:1px solid currentColor;vertical-align:3px;letter-spacing:.02em}
+.tag.rec{color:var(--muted)} .tag.ok{color:var(--ok)} .tag.err{color:var(--err)} .tag.warn{color:var(--warn)}
+
+/* terminal */
+pre{margin:0}
+.term{font-family:var(--mono);font-size:17px;line-height:1.5;background:var(--termbg);color:var(--termink);border-radius:6px;padding:14px 18px;white-space:pre-wrap;word-break:break-word;position:relative;overflow:hidden}
+.term .p{color:var(--termp);user-select:none}
+.term .d{color:var(--termd);font-style:italic}
+.term .o{color:var(--termo)}
+.term .y{color:#FFD479}
+.term .g{color:#8EE0A8}
+.term .r{color:#FF9A92}
+.term .lt{background:rgba(255,212,121,.18);border-radius:3px;outline:1px dashed rgba(255,212,121,.65);padding:0 2px}
+.term.sm{font-size:15px} .term.xs{font-size:13.5px;line-height:1.45}
+.term .bar{display:flex;gap:6px;margin:-4px 0 8px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3A4A6E;display:block}
+.term .bar span{margin-left:auto;font-size:12px;color:var(--termd);font-style:normal}
+.term .ln{display:block}
+.term .ln.f{transform:none}
+.cursorblink::after{content:"▍";color:var(--termp);animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* typed line */
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;border-right:2px solid var(--termp)}
+.active .typed{animation:typing var(--dur,1.6s) steps(var(--n,30),end) var(--del,.4s) forwards,caret .8s step-end infinite}
+@keyframes typing{to{width:calc(var(--n,30) * 1ch)}} @keyframes caret{50%{border-color:transparent}}
+
+/* chapter, title */
+.title{justify-content:center;background:var(--ink);color:#fff}
+.title .kick{color:#9FB4E0}
+.title h1{font-family:var(--cond);font-weight:700;font-size:84px;line-height:1.02;margin:0 0 26px;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.title h1 em{font-style:normal;color:#8FB0FF}
+.title .term{background:#0D162B;max-width:820px;font-size:24px;padding:18px 24px;border:1px solid #2B3B63}
+.title .by{margin-top:34px;font-size:18px;color:#B9C6E2;max-width:none}
+.chapter{justify-content:center}
+.chapter .n{font-family:var(--mono);font-size:22px;color:var(--muted);margin-bottom:12px}
+.chapter h2{font-size:78px;margin-bottom:20px;max-width:none}
+.chapter p{font-size:26px;color:var(--muted)}
+.chapter .bigq{font-family:var(--cond);font-size:30px;color:var(--link);margin-top:18px}
+
+.route{list-style:none;padding:0!important;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 34px;counter-reset:r}
+.route li{counter-increment:r;border-top:3px solid var(--ink);padding-top:10px;font-size:18px!important;max-width:none}
+.route li::before{content:"Part " counter(r);display:block;font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:2px}
+.route b{font-family:var(--cond);font-size:25px;display:block;color:var(--link)}
+
+/* next-token animation */
+.ntp{display:grid;grid-template-columns:1fr 430px;gap:40px;align-items:start;flex:1;min-height:0}
+.ntp .sent{font-family:var(--serif);font-size:34px;line-height:1.45;background:var(--panel);border:2px solid var(--ink);padding:22px 26px;min-height:200px}
+.ntp .sent{overflow-wrap:break-word;min-width:0}
+.ntp .sent .tk{display:inline;border-bottom:3px solid var(--rule);padding:0 1px}
+.ntp .sent .tk.new{background:var(--tint);border-bottom-color:var(--link)}
+.ntp .sent .tk.hid{display:none}
+.ntp .sent .caret{display:inline-block;width:3px;height:1.05em;background:var(--link);vertical-align:-3px;animation:blink 1s step-end infinite}
+.cands h3{margin-bottom:12px}
+.cand{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px;margin-bottom:9px;font-size:19px}
+.cand .w{font-family:var(--mono);font-size:18px}
+.cand .bg{height:22px;background:var(--code);border-radius:3px;overflow:hidden}
+.cand .bg i{display:block;height:100%;width:0;background:var(--muted);transition:width .6s ease}
+.cand.pick .bg i{background:var(--link)}
+.cand.pick .w{color:var(--link);font-weight:600}
+.cand .pc{font-family:var(--mono);font-size:16px;color:var(--muted);text-align:right}
+.cand.out{opacity:.35}
+
+/* temperature lab */
+.lab{display:grid;grid-template-columns:380px 1fr;gap:40px;flex:1;min-height:0}
+.lab .ctl label{display:flex;justify-content:space-between;font-family:var(--cond);font-weight:600;font-size:20px;margin:0 0 4px}
+.lab .ctl label output{font-family:var(--mono);color:var(--link)}
+.lab .ctl input[type=range]{width:100%;margin:0 0 18px;accent-color:var(--link)}
+.lab .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lab button{font-size:16px;padding:6px 12px;border:2px solid var(--ink);background:var(--panel);cursor:pointer}
+.lab button:hover{background:var(--tint)}
+.lab button.prim{background:var(--ink);color:#fff}
+.lab .bars .cand{grid-template-columns:110px 1fr 70px;margin-bottom:7px}
+.lab .bars .cand .bg i{transition:width .35s ease}
+.lab .draws{font-family:var(--mono);font-size:18px;min-height:56px;background:var(--panel);border:1px solid var(--rule);padding:8px 12px;margin-top:10px;line-height:1.6}
+.lab .draws span{display:inline-block;margin-right:10px;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.lab .formula{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:4px}
+
+/* bottom bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:stretch;border-top:1px solid var(--rule);background:var(--paper);font-family:var(--cond);z-index:5}
+#bar a{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--link);text-decoration:underline;text-underline-offset:4px;position:relative;border-right:1px solid var(--rule);white-space:nowrap}
+#bar a.seen{color:var(--visited)}
+#bar a.here{background:var(--panel);font-weight:700}
+#bar a.here::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:currentColor}
+#count{flex:none!important;width:92px;text-decoration:none!important;color:var(--muted)!important;font-family:var(--mono);font-size:14px!important}
+#bar button{flex:none;width:52px;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+#bar button:hover{background:var(--panel)}
+#prog{position:absolute;left:0;top:-1px;height:3px;background:var(--link);opacity:.35;transition:width .3s}
+#black{position:fixed;inset:0;background:#000;z-index:50;display:none}
+body.blackout #black{display:block}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:15px;padding:8px 16px;border-radius:4px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.active{animation:none}
+  .f,.cand .bg i,.urn div,.chip{transition:none}
+  .active .typed{animation:none;width:calc(var(--n,30) * 1ch);border-right:0}
+  .active .pktgo{animation:none}
+  .stamp{animation:none!important}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  #stage{position:static;display:block}
+  #deck{transform:none!important;height:auto;width:1280px;overflow:visible}
+  .slide{display:flex!important;position:relative;height:720px;break-after:page;animation:none!important}
+  .f{opacity:1!important;transform:none!important}
+  #bar,#toast{display:none!important}
+}
+</style>
+<style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bar #count{cursor:default}
+#deck .slide .lesson.dense{gap:12px}
+#deck .avg .code{white-space:pre;font-size:18px}
+#deck .avg .lane>.lab{flex:none}
+#deck .lab .draws{font-size:17px}
+#deck .lab button{border-radius:0}
+#deck .lab .prim{background:var(--ink);color:var(--paper)}
+#deck .ntp .sent{font-size:29px!important}
+#deck .ntp .sent .tk{display:inline-block}
+#deck .ntp .sent{white-space:pre-wrap}
+#deck .ntp .sent .tk.new{color:var(--link)}
+</style><style>
+#labSlide h2{margin-bottom:18px}
+#filterLab{display:flex;flex-direction:column;gap:15px;font-size:21px}
+#filterLab .sliders{display:grid;grid-template-columns:repeat(3,1fr) 108px;align-items:center;gap:38px}
+#filterLab label{font:600 20px var(--mono);display:grid;grid-template-columns:1fr auto;gap:8px}
+#filterLab output{color:var(--link)}
+#filterLab input{grid-column:span 2;width:100%;margin:0;accent-color:var(--link);cursor:pointer;height:23px}
+#filterLab button{font:600 18px var(--sans);padding:10px 13px;color:var(--ink);border:2px solid var(--rule)}
+#filterLab button:hover{border-color:var(--link)}
+#filterLab .matrix{position:relative;background:var(--panel);border:1px solid var(--rule)}
+#filterLab .line{height:56px;display:grid;align-items:center;grid-template-columns:100px 1fr 180px 1fr;gap:22px;padding:0 20px;font:600 20px var(--mono);border-bottom:1px solid var(--rule)}
+#filterLab .hdr{height:44px;background:var(--code);font:600 19px var(--sans)}
+#filterLab .line>:nth-child(3){text-align:center}
+#filterLab .meter{display:grid;align-items:center;grid-template-columns:1fr 91px;text-align:right}
+#filterLab .track{height:22px;background:var(--code)}
+#filterLab i{display:block;height:100%;background:var(--link);transition:width .42s ease}
+#filterLab .cut{border-bottom:3px dashed var(--link)}
+#filterLab .cut .sum{background:var(--tint);padding:5px;color:var(--link)}
+#filterLab .excluded{color:var(--muted)}
+#filterLab .excluded i{background:var(--muted);opacity:.65}
+#filterLab .excluded .name{text-decoration:line-through}
+#filterLab .last,#filterLab .endhead{visibility:hidden}
+#filterLab.open .last,#filterLab.open .endhead{visibility:visible}
+#filterLab .last{color:var(--link)}
+#filterLab .excluded .last{color:var(--muted);text-align:right;font-size:18px}
+#filterLab #reveal{position:absolute;right:20px;top:128px;transform:translateY(-50%);width:calc(50% - 193px);background:var(--link);color:var(--paper);border-color:var(--link)}
+#filterLab.open #reveal{top:22px;width:auto;background:var(--panel);color:var(--link);font-size:16px;padding:4px 12px}
+#filterLab .status{font-size:21px;line-height:1.35;min-height:60px}
+#filterLab .status b{color:var(--link)}
+#filterLab .actions{display:flex;gap:24px;align-items:center}
+#filterLab .results{display:flex;gap:16px;color:var(--link);font:600 21px var(--mono)}
+#filterLab .results span{background:var(--tint);padding:7px 16px;animation:pop .25s ease}
+@media(prefers-reduced-motion:reduce){#filterLab i{transition:none}}
+</style></head>
+<body>
+<div id="black"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="stage">
+<main id="deck">
+
+<style>
+/* v2: bigger type for projection, test layout, execution traces */
+.slide p,.slide li{font-size:23px}
+.slide h2{font-size:46px;max-width:none}
+.term.big{font-size:20px;line-height:1.5;padding:16px 20px}
+.term.md{font-size:18px}
+.lead2{font-size:27px!important;line-height:1.4!important;color:var(--ink)}
+
+/* test header: kicker left, verdict right */
+.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.thead h2{margin-bottom:18px}
+.verdict{flex:none;display:flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:700;font-size:24px;padding:6px 16px 6px 8px;border-radius:30px;border:3px solid currentColor}
+.verdict i{font-style:normal;display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:24px}
+.verdict.ok{color:var(--ok)} .verdict.ok i{background:var(--ok)}
+.verdict.bad{color:var(--err)} .verdict.bad i{background:var(--err)}
+.verdict.f{transform:scale(.4)} .verdict.f.shown{transform:none;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+
+/* labelled panels: prompt / model / run */
+.lane{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lane > .lab{font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+.lane > .lab b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px}
+.prompt{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--link);padding:10px 14px;font-size:19px;line-height:1.45}
+.said2{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--visited);padding:10px 14px;font-size:19px;line-height:1.45}
+
+/* loop trace for average() */
+.avg{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
+.avg .code .ln{display:block;padding:0 6px;border-radius:3px;transition:background .25s}
+.avg .code .ln.on{background:rgba(143,176,255,.28)}
+.boxes{display:flex;gap:14px;margin:4px 0 16px}
+.boxes div{width:96px;text-align:center}
+.boxes .v{font-family:var(--mono);font-size:30px;border:3px solid var(--ink);background:var(--panel);padding:10px 0;transition:background .3s,border-color .3s,opacity .3s}
+.boxes .ix{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:4px}
+.boxes div.read .v{background:var(--tint);border-color:var(--link)}
+.boxes div.skip .v{border-style:dashed;border-color:var(--err);color:var(--err);opacity:.75}
+.boxes div.skip .ix::after{content:" · never read";color:var(--err)}
+.state{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-family:var(--mono);font-size:22px;align-items:baseline}
+.state dt{color:var(--muted);font-size:17px}
+.state dd{margin:0}
+.state dd.big{font-size:30px;font-weight:600}
+.state dd.bad{color:var(--err)} .state dd.ok{color:var(--ok)}
+.avg .cap2{font-size:20px!important;margin:14px 0 0!important;min-height:58px}
+
+.fixme{background:rgba(255,154,146,.28);border-radius:3px;padding:0 3px;transition:background .3s}
+.fixme.fixed{background:rgba(142,224,168,.35)}
+@media (prefers-reduced-motion:reduce){.chars span,.sqlt .r,.sqlt .s,.subcmd .ph,.subcmd .exp{transition:none}}
+</style>
+
+<style>
+#bar{bottom:auto;left:auto;top:17px;right:32px;height:36px;border:1px solid var(--rule);background:var(--panel)}
+#bar a[data-ch],#prog{display:none}
+#bar button{width:42px;font: bold 22px var(--mono);color:var(--ink)}
+#bar #theme{width:112px;font-size:16px;color:var(--link)}
+#bar #count{display:flex;align-items:center;justify-content:center;font-size:16px!important}
+.slide{padding:34px 52px 30px}
+.slide p.kick{font:600 17px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:20px!important}
+.slide.title .kick{color:#b6cdfd}
+.slide.title h1{max-width:none;font-size:89px}
+.slide.title .by{font-size:25px}
+.slide h2{max-width:none;font-size:48px;letter-spacing:-.035em;margin-bottom:26px}
+.lesson{display:flex;flex-direction:column;justify-content:center;flex:1;gap:21px;padding-bottom:24px}
+.lesson p,.lesson .answer,.item{font-size:26px;line-height:1.37;margin:0;max-width:none}
+.item{display:grid;grid-template-columns:30% 1fr;gap:18px;border-top:2px solid var(--rule);padding-top:17px}
+.item b{color:var(--link)}
+.sample{white-space:pre-wrap;overflow-wrap:anywhere;font:23px/1.36 var(--mono);background:var(--termbg);color:var(--termink);padding:19px 25px;margin:0;border-left:6px solid var(--link);border-radius:5px}
+.answer{background:var(--tint);padding:14px 21px;border-left:6px solid var(--link)}
+.lab button{color:var(--ink)}.lab button.prim{color:var(--paper)}
+.lab .bars .cand{margin-bottom:6px}.cand.out{opacity:.68}
+.avg .code{font-size:17px;padding:14px 10px}.avg .said2{color:var(--ink);background:var(--tint)}
+.slide .note{font-size:19px!important;max-width:none}
+.slide .lesson.dense{gap:13px;padding-bottom:0}.dense .sample{font-size:21px;padding:14px 20px}
+.slide .lesson.dense p,.dense .item,.dense .answer{font-size:23px}
+@media print{#bar{display:none!important}.slide{break-after:page}}
+</style><style>
+#deck .guide .item{grid-template-columns:22% 1fr;padding-top:10px;font-size:22px}
+#deck .guide .item b{font:600 21px var(--mono)}
+#deck .guide .item strong{font-weight:750}
+#deck .guide .lesson{gap:13px;padding-bottom:0}
+#deck .guide .lesson p{font-size:23px}
+#deck .guide .names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#deck .guide .names span{display:flex;justify-content:space-between;font:600 24px var(--mono);background:var(--tint);padding:12px 19px}
+#deck .guide .names b{color:var(--link)}
+#deck .ctxline{display:flex;justify-content:space-between;font:20px var(--mono);margin-top:20px}
+#deck .ctxbar{display:grid;grid-template-columns:2000fr 500fr 500fr 1096fr;background:var(--code)}
+#deck .ctxbar span{display:grid;place-items:center;height:80px;font:700 26px var(--mono);background:var(--link);color:var(--paper);border-right:3px solid var(--paper)}
+#deck .ctxbar span:nth-child(2){background:var(--ink)}
+#deck .ctxbar span:nth-child(3){background:var(--out);color:var(--termbg)}
+#deck .ctxbar span:nth-child(4){background:var(--code);color:var(--ink)}
+#deck .keyctx span:nth-child(n){background:var(--paper);color:var(--ink);height:30px;font:18px var(--sans)}
+#deck .contextdemo .lesson{gap:12px}
+#deck .slide[data-opt] .toc{gap:10px}
+#filterLab .sliders{grid-template-columns:repeat(4,minmax(0,1fr)) 104px;gap:22px}
+#filterLab .sliders label{font-size:18px;min-width:0}
+#filterLab .modes button:nth-child(4)::after{content:" · optional";font-size:15px}
+#filterLab .line>.meter>.track{position:relative}
+#filterLab.threshold .line>.meter>.track:after{content:"";position:absolute;left:var(--cutoff);top:-17px;height:56px;border-left:3px dashed var(--ink);box-shadow:1px 0 var(--paper);transition:left .35s ease}
+
+#deck .practiceintro{justify-content:center}
+#deck .slide.practiceintro h2{font-size:76px;max-width:23ch;line-height:1.04;margin:18px 0 32px}
+#deck .practiceintro .lesson{flex:0;gap:22px}
+#deck .practiceintro .lesson p{font-size:27px}
+#deck #avgSlide h2{font-size:35px}
+#deck .practice .lesson{gap:16px;padding-bottom:0}
+#deck .practice .duo{grid-template-columns:1fr 1.14fr;gap:18px}
+#deck .practice .duo>div{gap:12px}
+#deck .practice .duo p{font-size:21px;color:var(--muted)}
+#deck .practice .window pre{font-size:20px;line-height:1.28;padding:8px 14px 12px}
+#deck .practice .cap{font-size:16px;padding:10px 14px 0}
+#deck .practice .runrow{display:grid;grid-template-columns:1fr 255px;gap:18px}
+#deck .practice .copyrow{display:flex;align-items:center;gap:25px;font-size:19px}
+.copyall{background:var(--link);color:var(--paper);font:600 18px var(--sans);border:0;padding:10px 16px;cursor:pointer}
+#deck .combined .duo .reply pre{font-size:18px;line-height:1.16}
+#deck .combined .lesson{gap:10px}
+#deck .combined .runrow pre{font-size:19px}
+
+#deck{--ask:#8ebeff;--py:#8be4b7;--out:#ffd08c;--reply:#d5b6ff;--bug:#ffaca0}
+.light #deck{--ask:#144ca3;--py:#006037;--out:#844b00;--reply:#642a90;--bug:#ab2718}
+#deck .slide>h2{font-size:44px;margin-bottom:19px}
+#deck .slide>p.kick{font-size:16px;letter-spacing:.045em;margin-bottom:18px!important}
+#deck .slide[data-opt]>.kick{color:var(--ink);border-left:6px solid var(--link);padding-left:12px}
+#deck .lesson{gap:16px;padding-bottom:19px}
+#deck .lesson p,#deck .item,#deck .answer{font-size:24px;line-height:1.32}
+#deck .answer{white-space:pre-line}
+#deck .item{padding-top:13px}
+#deck .lesson.dense{gap:10px}
+#deck .dense p,#deck .dense .answer,#deck .dense .item{font-size:22px}
+.window{--tag:var(--termink);background:var(--termbg);color:var(--termink);border-left:6px solid var(--tag);border-radius:3px;min-width:0}
+.window.py{--tag:var(--py)}.window.out{--tag:var(--out)}.window.reply{--tag:var(--reply)}.window.ask{--tag:var(--ask)}.window.bug{--tag:var(--bug)}
+.cap{font:700 16px/1.2 var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--tag);padding:12px 19px 0}
+#deck .window{margin:0;padding:0}
+#deck .window.term{font-family:var(--sans)}
+#deck .window .cap{color:var(--tag)}
+@media(prefers-reduced-motion:no-preference){
+ .slide.active[data-title="Would you trust this answer?"] .reply pre{animation:generate 2.4s steps(7) both}
+ @keyframes generate{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+ .slide.active[data-title="From the terminal to your editor"] .term pre{animation:typein 1.7s steps(35) both}
+ @keyframes typein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+#deck .window pre{font:22px/1.32 var(--mono);padding:9px 19px 15px;border:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#deck .dense .window pre,#deck .helper pre{font-size:20px;line-height:1.27;padding:7px 17px 11px}
+#deck .helper .cap{padding-top:9px}
+.kw{color:var(--reply);font-weight:bold}.num{color:var(--out)}.str{color:var(--py)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.duo>div{display:grid;gap:15px;min-width:0}
+#deck .duo pre{font-size:21px}
+#deck .helper .duo pre{font-size:19px}
+.route,.flow{display:flex;align-items:center;justify-content:space-between;font-size:32px;color:var(--link)}
+.route b,.flow div{background:var(--panel);padding:25px;border:2px solid var(--rule);min-width:24%;text-align:center}
+.flow div{width:31%;font:21px/1.6 var(--mono);color:var(--ink);padding:22px 4px;position:relative}
+.flow div b{color:var(--link)}
+.flow div+div:before{content:'→';position:absolute;left:-32px;font-size:28px;top:30%}
+#deck .breakslide{justify-content:center}
+#deck .breakslide h2,#deck .cover h2{font-size:84px;line-height:1.06;font-weight:750;max-width:21ch;margin:12px 0 23px}
+#deck .breakslide p,#deck .cover p{font-size:29px;max-width:56ch}
+.bigindex{font:700 104px/1 var(--mono);color:var(--link)}
+#deck .cover{justify-content:center}
+#deck .cover h2 em{color:var(--link);font-style:normal}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jump,#bar #homework{font:600 19px var(--mono);background:var(--panel);color:var(--link);padding:13px;border:2px solid var(--rule);text-align:left;cursor:pointer;white-space:pre}
+.jump:hover,#bar #homework:hover{background:var(--tint)}
+#bar #homework{width:auto;font-size:15px;padding:0 12px;border:0;border-right:1px solid var(--rule)}
+#bar #count{width:176px}
+#deck .trace .answer{font:21px/1.3 var(--mono)}
+#deck #labSlide h2{font-size:38px;margin-bottom:12px}
+#filterLab{gap:10px}
+#filterLab .modes{display:flex;gap:10px;align-items:center}
+#filterLab .modes button{font-size:18px;padding:6px 16px}
+#filterLab .modes button[aria-pressed=true]{background:var(--link);color:var(--paper);border-color:var(--link)}
+#filterLab label:has(input:disabled){color:var(--muted)}
+#filterLab .status{font-size:20px;min-height:54px}
+#deck .slide .lab button{cursor:pointer}
+#deck .slide .lesson .f:not(.shown){user-select:none}
+#deck #avgSlide .avg .code{font-size:17px}
+#deck .trace .spot{background:var(--tint);color:var(--ink)}
+#deck .trace .spot span{color:inherit}
+#deck .trace .linecode{display:inline}
+#deck .slide .lesson .window .f:not(.shown){visibility:hidden}
+</style><section class="slide cover" data-title="Ollama + Python" data-ch="0"><p class="kick">00  /  60 MIN / LOCAL AI WORKSHOP</p><h2>Ollama + Python<br><em>Can we trust<br>the code?</em></h2><p>Predict the result. Check it in Python. Fix one mistake.</p><p style="font:18px var(--mono);color:var(--muted)">← →  Navigate and reveal steps　 ·　 O  Optional reading</p></section><section class="slide " data-title="Would you trust this answer?" data-ch="0"><p class="kick">00  /  PREDICT · CHECK THE COMMENT</p><h2>Would you trust this answer?</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">Write a function to count vowels.</pre></div><div class="window reply"><div class="cap">Recorded output · Qwen3.5:2b</div><pre class="sample cl"><span class="kw">def</span> count_vowels(text: str) -&gt; int:
+    <span class="str">&quot;&quot;&quot;Count the number of vowels (a, e, i, o, u, case-insensitive) in text.&quot;&quot;&quot;</span>
+    vowels = set(<span class="str">&#x27;aeiouAEIOU&#x27;</span>)
+    <span class="kw">return</span> sum(<span class="num">1</span> <span class="kw">for</span> ch <span class="kw">in</span> text <span class="kw">if</span> ch <span class="kw">in</span> vowels)
+
+<span class="comm"># Example usage:</span>
+print(count_vowels(<span class="str">&quot;Hello World&quot;</span>))  <span class="comm"># 2 (e, o)</span></pre></div><p>What will Python print? Does the comment agree?</p><div class="answer f">H e l l o   W o r l d     →     e, o, o     →     3</div><div class="answer f">Python returned 3. The function worked. The comment beside it was wrong.</div></div></section><section class="slide " data-title="Why run a model on your laptop?" data-ch="0"><p class="kick">00  /  DISCUSS · LOCAL MODEL</p><h2>Why run a model on your laptop?</h2><div class="lesson"><p>Once downloaded, this model can answer offline. You can try different settings and check the code yourself.</p><div class="route"><b>You</b> → <b>Ollama</b> → <b>Qwen</b></div><div class="item"><b>Ollama</b><span>The program that runs the model and shows its reply.</span></div><div class="item"><b>Qwen3.5:2b</b><span>The model that generates text. It can write Python, but you still need to run and check it.</span></div></div></section><section class="slide " data-title="From the terminal to your editor" data-ch="0"><p class="kick">00  /  LIVE DEMO · WATCH THE WINDOWS</p><h2>From the terminal to your editor</h2><div class="lesson"><div class="window term"><div class="cap">Terminal</div><pre class="sample cl">ollama run qwen3.5:2b --think=false</pre></div><p><b>ollama</b> is the program. <b>run</b> starts Qwen. The last option turns off thinking mode.</p><div class="window ask f"><div class="cap">Same window · Ollama chat after &gt;&gt;&gt;</div><pre class="sample cl">What does len(&quot;book&quot;) return in Python?</pre></div><div class="window reply f"><div class="cap">Example reply</div><pre class="sample cl"><span class="num">4</span></pre></div><div class="window py f"><div class="cap">Other window · Python editor · Run</div><pre class="sample cl">print(len(<span class="str">&quot;book&quot;</span>))</pre></div></div></section><section class="slide " data-title="Before you press Run" data-ch="0"><p class="kick">00  /  CHECK · READ FIRST</p><h2>Before you press Run</h2><div class="lesson"><div class="item"><b>Read each line</b><span>Ask what unfamiliar lines do. If you still cannot explain them, ask a person before running the code.</span></div><div class="item"><b>Keep it simple</b><span>These exercises need no downloads, extra libraries, access to documents or changes to your computer.</span></div><div class="item"><b>Keep data private</b><span>Use invented examples. Leave passwords and personal information out of your prompts.</span></div></div></section><section class="slide " data-title="Ask for your first function" data-ch="0"><p class="kick">00  /  TRY IT · IN PAIRS</p><h2>Ask for your first function</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">Write a Python function larger(a, b) for two integers.
+Return the greater value. Use if and else. Only give the code.</pre></div><div class="duo"><div><div class="window reply f"><div class="cap">Ollama → You · Example</div><pre class="sample cl"><span class="kw">def</span> larger(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> a
+    <span class="kw">else</span>:
+        <span class="kw">return</span> b</pre></div></div><div><p>Read the function. Put it in the editor and add these lines below it.</p><div class="window py"><div class="cap">Python editor</div><pre class="sample cl">print(larger(<span class="num">2</span>, <span class="num">5</span>))
+print(larger(<span class="num">4</span>, <span class="num">4</span>))</pre></div><div class="answer f">Expected output: 5, then 4.</div></div></div></div></section><section class="slide breakslide" data-title="Why do replies vary?" data-ch="1"><p class="kick">CHAPTER</p><h2><span class="bigindex">01</span><br>Why do replies vary?</h2><p>Two correct answers can look different.</p></section><section class="slide " data-title="Which answer is correct?" data-ch="1"><p class="kick">01  /  PREDICT · SAME TASK</p><h2>Which answer is correct?</h2><div class="lesson"><p>Both functions take two integers. Compare the results for (2, 5) and (4, 4).</p><div class="duo"><div><div class="window py"><div class="cap">A · Compare</div><pre class="sample cl"><span class="kw">def</span> larger(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> a
+    <span class="kw">else</span>:
+        <span class="kw">return</span> b</pre></div></div><div><div class="window py"><div class="cap">B · Use Python’s max</div><pre class="sample cl"><span class="kw">def</span> larger(a, b):
+    <span class="kw">return</span> max(a, b)</pre></div></div></div><div class="answer f">Both return the right number. Only A follows our instruction to use if and else.</div></div></section><section class="slide " data-title="What comes next?" data-ch="1"><p class="kick">01  /  PREDICT · TOKENS</p><h2>What comes next?</h2><div class="lesson"><p>A language model learns patterns in text. A token is a piece of text, such as a word, part of a word or punctuation.</p><div class="window out"><div class="cap">Complete this sentence</div><pre class="sample cl">The cat sat on the …</pre></div><div class="answer f">“mat”, “chair” and “sofa” all fit. The model uses the available context to score possible next tokens.</div></div></section><section class="slide " data-title="One token at a time" data-ch="1" id="ntpSlide" data-steps="5"><p class="kick">01  /  SIMULATION · PRESS →</p><h2>One token at a time</h2>
+
+
+<div class="ntp">
+<div class="stack">
+<div class="sent" style="font-family:var(--mono);font-size:32px"></div>
+<p class="ntp-cap lead" style="margin:0"></p>
+<p class="note" style="margin-top:auto">Example only. The bars show a few possible next pieces of text.</p>
+</div>
+<div class="cands"><h3>Candidates for the next token</h3><div class="list"></div></div>
+</div>
+</section><section class="slide guide" data-title="What do the four sliders do?" data-ch="1"><p class="kick">01  /  QUICK GUIDE · BEFORE THE LAB</p><h2>What do the four sliders do?</h2><div class="lesson"><p>Imagine the model is picking a name for a cat. Start each example with these same four chances.</p><div class="names"><span>Luna <b>50%</b></span><span>Milo <b>30%</b></span><span>Max <b>15%</b></span><span>Pip <b>5%</b></span></div><div class="item"><b>temperature</b><span><strong>How often should Luna win?</strong> Lower the temperature and Luna gets picked more often. Raise it and the other names get more of a chance.</span></div><div class="item"><b>top_k</b><span><strong>How many names can stay?</strong> Set it to 2. Keep the two most likely names, Luna and Milo. Remove Max and Pip.</span></div><div class="item"><b>top_p</b><span><strong>When do we stop adding names?</strong> At 0.90, we need at least 90%. Luna + Milo give 50% + 30% = 80%. Add Max to reach 95%. Stop there.</span></div><div class="item"><b>min_p · optional</b><span><strong>What is the smallest chance allowed?</strong> At 0.20, a name needs at least 20% of Luna’s chance. That’s 20% of 50%, or 10%. Only Pip falls below 10%.</span></div></div></section><section class="slide " data-title="Which names stay in the list?" data-ch="1" id="labSlide" data-steps="0"><p class="kick">01  /  INTERACTIVE · ONE STEP · SIMULATION</p><h2>Which names stay in the list?</h2>
+
+
+<div class="lab ctl" id="filterLab">
+<div class="modes"><button>Temperature</button><button>Top K</button><button>Top P</button><button>Min P</button><button>All together</button></div><div class="sliders">
+<label>temperature <output id="ltv"></output><input id="lt" max="3" min="0" step=".1" type="range" value="1"/></label>
+<label>top_k <output id="lkv"></output><input id="lk" max="4" min="1" step="1" type="range" value="4"/></label>
+<label>top_p <output id="lpv"></output><input id="lp" max="1" min=".05" step=".05" type="range" value=".80"/></label>
+<label>min_p <output id="lmv"></output><input id="lm" type="range" min="0" max="1" step=".05" value="0"/></label><button id="restart">Reset</button>
+</div>
+<div class="matrix">
+<div class="line hdr"><span>Name</span><span>Original probability</span><span>Running total</span><span class="endhead">Final probability</span></div>
+<div id="choices"></div>
+<button aria-expanded="false" id="reveal">Show final probabilities</button>
+</div>
+<div aria-live="polite" class="status"></div>
+<div class="actions"><button class="drawbtn">Try five times</button><div aria-live="polite" class="results"></div></div>
+</div></section><section class="slide " data-title="Set up a coding chat" data-ch="1"><p class="kick">01  /  TRY IT · OLLAMA CHAT</p><h2>Set up a coding chat</h2><div class="lesson"><p>In each new Ollama chat, try a low temperature. Enter these commands one at a time.</p><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">/set parameter temperature 0.3
+/show parameters</pre></div><div class="item"><b>Look for 0.3</b><span>Your setting appears under User defined parameters. It can reduce variation. It cannot guarantee correct or identical answers.</span></div><div class="item"><b>/clear</b><span>Clear earlier messages for a new task. Your parameter settings stay in this session.</span></div></div></section><section class="slide breakslide" data-title="Can you spot the bug?" data-ch="2"><p class="kick">CHAPTER</p><h2><span class="bigindex">02</span><br>Can you spot the bug?</h2><p>State what you want. Decide what should happen before you run anything.</p></section><section class="slide " data-title="What do “a” and “b” mean?" data-ch="2"><p class="kick">02  /  DISCUSS · REWRITE THE PROMPT</p><h2>What do “a” and “b” mean?</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">Implement def f(a, b). Return 1 if &quot;a&quot; is greater than &quot;b&quot;.
+Otherwise return 0.</pre></div><p>Are a and b integers, strings of digits or the letters “a” and “b”?</p><div class="window out f"><div class="cap">Recorded output · Qwen3.5:2b · Inside f</div><pre class="sample cl">a_int = int(a)
+b_int = int(b)</pre></div><div class="window out f"><div class="cap">Recorded output · Qwen3.5:2b · Example excerpt</div><pre class="sample cl">print(f(&quot;a&quot;, &quot;b&quot;))   # Output: 0</pre></div><div class="answer f">Python raises ValueError. The letter “a” cannot be converted to an integer. How would you rewrite the request?</div></div></section><section class="slide " data-title="Build a precise prompt" data-ch="2"><p class="kick">02  /  TRY IT · ONE MESSAGE</p><h2>Build a precise prompt</h2><div class="lesson"><p>Type /clear first. In the chat, put three double quotes on their own line before and after the message.</p><div class="window ask"><div class="cap">You → Ollama · Inputs / steps / output / format</div><pre class="sample cl"><span>&quot;&quot;&quot;
+Write a Python function f(a, b). Both inputs are integers.
+</span><span class="f">Compare a and b using if and else.
+Return the integer 1 if a is greater than b.
+Otherwise return 0, including when a equals b.
+</span><span class="f">Example: f(5, 2) returns 1.
+</span><span class="f">Give only the Python function, ready to paste into my editor.
+No explanations, Markdown, tests or sample calls.
+&quot;&quot;&quot;</span></pre></div></div></section><section class="slide " data-title="Does the function give a value back?" data-ch="2"><p class="kick">02  /  PREDICT · PRINT AND RETURN</p><h2>Does the function give a value back?</h2><div class="lesson"><p>Run each example separately. What will the last line display?</p><div class="duo"><div><div class="window py"><div class="cap">A · print</div><pre class="sample cl"><span class="kw">def</span> add(a, b):
+    print(a + b)
+
+result = add(<span class="num">2</span>, <span class="num">3</span>)
+print(result)</pre></div><div class="window out f"><div class="cap">Output</div><pre class="sample cl">5
+None</pre></div></div><div><div class="window py"><div class="cap">B · return</div><pre class="sample cl"><span class="kw">def</span> add(a, b):
+    <span class="kw">return</span> a + b
+
+result = add(<span class="num">2</span>, <span class="num">3</span>)
+print(result)</pre></div><div class="window out f"><div class="cap">Output</div><pre class="sample cl">5</pre></div></div></div><div class="answer f">print displays a value. return sends a value back to the caller. Without an explicit return here, result is None.</div></div></section><section class="slide " data-title="When the inputs are equal" data-ch="2"><p class="kick">02  /  PREDICT · PREPARED BUG</p><h2>When the inputs are equal</h2><div class="lesson"><div class="duo"><div><div class="window bug"><div class="cap">Python · Example with a bug</div><pre class="sample cl"><span class="kw">def</span> f(a, b):
+    <span class="kw">if</span> a &gt;= b:
+        <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="num">0</span></pre></div></div><div><p>Use this example even if your own reply was correct.</p><div class="window py"><div class="cap">Python editor</div><pre class="sample cl">print(f(<span class="num">4</span>, <span class="num">4</span>))</pre></div><div class="answer f">Expected 0. Got 1. The operator &gt;= includes equal values.</div></div></div></div></section><section class="slide trace" data-title="Follow one test" data-ch="2"><p class="kick">02  /  CHECK · STEP THROUGH WITH →</p><h2>Follow one test</h2><div class="lesson"><div class="duo"><div><div class="window py"><div class="cap">Python editor</div><pre class="sample cl"><span class="linecode"><span class="kw">def</span> test_f(a, b, expected):</span>
+<span class="linecode">    result = f(a, b)</span>
+<span class="linecode">    <span class="kw">if</span> expected == result:</span>
+<span class="linecode">        <span class="kw">return</span> <span class="kw">True</span></span>
+<span class="linecode">    <span class="kw">else</span>:</span>
+<span class="linecode">        <span class="kw">return</span> <span class="kw">False</span></span>
+<span class="linecode"></span>
+<span class="linecode">print(test_f(<span class="num">4</span>, <span class="num">4</span>, <span class="num">0</span>))</span></pre></div></div><div><div class="answer f">Inputs   a = 4, b = 4</div><div class="answer f">Expected   0</div><div class="answer f">result = f(4, 4)   →   1</div><div class="answer f">Does 0 equal 1?   No.</div><div class="answer f">The test returns False.</div></div></div></div></section><section class="slide " data-title="Fix the function. Keep the tests." data-ch="2"><p class="kick">02  /  TRY IT · CHECK THREE CASES</p><h2>Fix the function. Keep the tests.</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">My f uses if a &gt;= b. For f(4, 4) I expected 0 but got 1.
+Fix the comparison. Return only the corrected function.</pre></div><div class="duo"><div><div class="window reply f"><div class="cap">Ollama → You · Example</div><pre class="sample cl"><span class="kw">def</span> f(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="num">0</span></pre></div></div><div><div class="window py"><div class="cap">Keep test_f · Run these calls</div><pre class="sample cl">print(test_f(<span class="num">5</span>, <span class="num">2</span>, <span class="num">1</span>))
+print(test_f(<span class="num">2</span>, <span class="num">5</span>, <span class="num">0</span>))
+print(test_f(<span class="num">4</span>, <span class="num">4</span>, <span class="num">0</span>))</pre></div><div class="answer f">Before: True, True, False.
+After: True, True, True.</div></div></div><p>Invent a fourth test. What would you expect for two negative numbers?</p></div></section><section class="slide breakslide" data-title="Build it in pieces." data-ch="3"><p class="kick">CHAPTER</p><h2><span class="bigindex">03</span><br>Build it in pieces.</h2><p>How many words have at least four letters?</p></section><section class="slide " data-title="One big request or three small ones?" data-ch="3"><p class="kick">03  /  DISCUSS · PLAN FIRST</p><h2>One big request or three small ones?</h2><div class="lesson"><div class="window ask"><div class="cap">Big request · What would you test first?</div><pre class="sample cl">Write a program that splits a sentence, counts long words,
+handles extra spaces and empty input, and reports the count.</pre></div><p>“a blue moon” should give 2. Use letters and spaces only.</p><div class="answer f">1   words(text)   →   a list of words</div><div class="answer f">2   count_long(items)   →   a count, including four-letter words</div><div class="answer f">3   report(text)   →   call the two checked helpers</div></div></section><section class="slide helper" data-title="Prompt 1  /  words" data-ch="3"><p class="kick">03  /  TRY IT · SAME PYTHON EDITOR</p><h2>Prompt 1  /  words</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama · One message</div><pre class="sample cl">&quot;&quot;&quot;
+Write only this Python function. The first line must be exactly: def words(text):
+The input is a string of letters and spaces. Return text.split() directly. No Markdown, tests or sample calls.
+&quot;&quot;&quot;</pre></div><div class="duo"><div><div class="window reply f"><div class="cap">Recorded output · Qwen3.5:2b</div><pre class="sample cl"><span class="kw">def</span> words(text):
+    <span class="kw">return</span> text.split()</pre></div></div><div><div class="window py"><div class="cap">Add below the function</div><pre class="sample cl">print(words(<span class="str">&quot;  a blue moon &quot;</span>))
+print(words(<span class="str">&quot;&quot;</span>))</pre></div><div class="answer f">Expect [&quot;a&quot;, &quot;blue&quot;, &quot;moon&quot;] and [].</div></div></div></div></section><section class="slide helper" data-title="Prompt 2  /  count_long" data-ch="3"><p class="kick">03  /  TRY IT · SAME PYTHON EDITOR</p><h2>Prompt 2  /  count_long</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama · One line, even if it wraps</div><pre class="sample cl">Write only the Python function count_long(items). The input is a list of words. Start total at 0. Use a for loop and an if statement. For each word with len(word) &gt;= 4, add 1 to total. Return total after the loop. Do not use sum or comprehensions. No Markdown, tests or sample calls.</pre></div><div class="duo"><div><div class="window reply f"><div class="cap">Recorded output · Qwen3.5:2b</div><pre class="sample cl"><span class="kw">def</span> count_long(items):
+    total = <span class="num">0</span>
+    <span class="kw">for</span> word <span class="kw">in</span> items:
+        <span class="kw">if</span> len(word) &gt;= <span class="num">4</span>:
+            total += <span class="num">1</span>
+    <span class="kw">return</span> total</pre></div></div><div><div class="window py"><div class="cap">Add below the function</div><pre class="sample cl">print(count_long([<span class="str">&quot;sun&quot;</span>, <span class="str">&quot;moon&quot;</span>]))
+print(count_long([]))</pre></div><div class="answer f">Expect 1 and 0.</div></div></div></div></section><section class="slide helper" data-title="Prompt 3  /  report" data-ch="3"><p class="kick">03  /  TRY IT · SAME PYTHON EDITOR</p><h2>Prompt 3  /  report</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama · One message</div><pre class="sample cl">&quot;&quot;&quot;
+Write only report(text) in Python. The input is a string.
+Call words(text) to get a list, then call count_long(items)
+to count words of at least four letters. Return that integer.
+Assume both helpers exist. Do not define them again.
+Return only the requested function. No tests or sample calls.
+&quot;&quot;&quot;</pre></div><div class="duo"><div><div class="window reply f"><div class="cap">Recorded output · Qwen3.5:2b</div><pre class="sample cl"><span class="kw">def</span> report(text):
+    items = words(text)
+    <span class="kw">return</span> count_long(items)</pre></div></div><div><div class="window py"><div class="cap">Add below the function</div><pre class="sample cl">print(report(<span class="str">&quot;a blue moon&quot;</span>))
+print(report(<span class="str">&quot;&quot;</span>))</pre></div><div class="answer f">Expect 2 and 0.</div></div></div></div></section><section class="slide " data-title="Follow the values" data-ch="3"><p class="kick">03  /  CHECK · COMPOSE THE HELPERS</p><h2>Follow the values</h2><div class="lesson"><div class="window py"><div class="cap">Start with one string</div><pre class="sample cl">report(<span class="str">&quot;a blue moon&quot;</span>)</pre></div><div class="flow"><div class="f"><b>words(text)</b><br>[&quot;a&quot;, &quot;blue&quot;, &quot;moon&quot;]</div><div class="f"><b>count_long(items)</b><br>1, 4, 4 letters → 2</div><div class="f"><b>report(text)</b><br>return 2</div></div><div class="answer f">Change the rule to at least five letters. Which helper changes? What should report return now?</div></div></section><section class="slide " data-title="Your turn" data-ch="3"><p class="kick">03  /  YOUR TURN · FIVE MINUTES</p><h2>Your turn</h2><div class="lesson"><p>Write a prompt for a Python function count_letter(text, letter). Both inputs are strings. The second contains exactly one letter.</p><p>Count matches regardless of case. Return an integer.</p><div class="window out"><div class="cap">Expected results</div><pre class="sample cl">count_letter("Mississippi", "s")    →    4
+count_letter("Sun", "s")            →    1
+count_letter("", "s")               →    0</pre></div><div class="answer f">Write test_count_letter with expected and result. Print the result of each test.</div></div></section><section class="slide " data-title="Why did two tests fail?" data-ch="3"><p class="kick">03  /  CHECK · COUNT_LETTER</p><h2>Why did two tests fail?</h2><div class="lesson"><p>In one reply, Qwen compared each character with the requested letter like this.</p><div class="window bug"><div class="cap">Recorded output · Qwen3.5:2b · One line from the function</div><pre class="sample cl"><span class="kw">return</span> sum(<span class="num">1</span> <span class="kw">for</span> c <span class="kw">in</span> text.upper() <span class="kw">if</span> c == letter.lower())</pre></div><p>Focus on upper() and lower(). What happens when we look for “s” in “Sun”?</p><div class="answer f">“S” and “s” differ. The function returned 0 for both “Sun” and “Mississippi”. Only the empty string passed.</div><div class="window py f"><div class="cap">Fix inside the loop · Compare both in lowercase</div><pre class="sample cl"><span class="kw">if</span> c.lower() == letter.lower():</pre></div><div class="answer f">As with “Hello World”, decide the expected answer yourself. One passing test can hide a bug.</div></div></section><section class="slide " data-title="What will you check next time?" data-ch="3"><p class="kick">03  /  END OF CLASS · QUESTIONS</p><h2>What will you check next time?</h2><div class="lesson"><div class="item"><b>Ask</b><span>One function at a time. Give input types, steps, output and an example.</span></div><div class="item"><b>Check</b><span>Read first. Predict the result. Test normal inputs and boundary cases.</span></div><div class="item"><b>Fix</b><span>Report the exact mismatch. Reuse tested helpers. In Ollama, /bye ends the chat.</span></div><p>Slides 30 onward are optional. Open the index for worked solutions, setup and extra practice.</p><button class="jump" data-jump="30">Optional reading  →</button></div></section><section class="slide " data-title="Choose a topic" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   INDEX</p><h2>Choose a topic</h2><div class="lesson"><p>Choose a section. Press O from any slide to return here. Use the arrows for each step.</p><div class="toc"><button class="jump" data-jump="31">31   Install and start Ollama</button><button class="jump" data-jump="33">33   Chat commands and model size</button><button class="jump" data-jump="35">35   Settings, context and seed</button><button class="jump" data-jump="38">38   Length and repetition</button><button class="jump" data-jump="41">41   Check a factual claim</button><button class="jump" data-jump="42">42   Debug an average</button><button class="jump" data-jump="43">43   Test the three helpers</button><button class="jump" data-jump="47">47   Exercise solution and tests</button><button class="jump" data-jump="49">49   Troubleshooting</button><button class="jump" data-jump="50">50   Context and reply length</button><button class="jump" data-jump="51">51   Top P and Min P</button><button class="jump" data-jump="29">29   Back to the recap</button></div></div></section><section class="slide " data-title="Meet the program and the model" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   SETUP</p><h2>Meet the program and the model</h2><div class="lesson"><p>Ollama runs the model. Qwen is the model that writes the reply.</p><div class="item"><b>Install</b><span>If needed, follow the instructions for your system at ollama.com/download. Open Ollama.</span></div><p>In the terminal, check the installed version and list downloaded models. Enter one line at a time.</p><div class="window term"><div class="cap">Terminal</div><pre class="sample cl">ollama --version
+ollama list</pre></div></div></section><section class="slide " data-title="Download once, then chat" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   SETUP</p><h2>Download once, then chat</h2><div class="lesson"><p>In the terminal, download the model if it is missing.</p><div class="window term"><div class="cap">Terminal</div><pre class="sample cl">ollama pull qwen3.5:2b</pre></div><p>Start a conversation.</p><div class="window term"><div class="cap">Terminal</div><pre class="sample cl">ollama run qwen3.5:2b --think=false</pre></div><p>This option turns off Qwen’s thinking mode for our short examples. You can chat offline after the download.</p></div></section><section class="slide " data-title="Four useful chat commands" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   CHAT COMMANDS</p><h2>Four useful chat commands</h2><div class="lesson"><div class="item"><b>/?</b><span>Show the commands available in this version.</span></div><div class="item"><b>/show parameters</b><span>See the settings for this model and your changes.</span></div><div class="item"><b>/clear</b><span>Clear the conversation context before an unrelated task. Your parameter settings stay in this session.</span></div><div class="item"><b>/bye</b><span>Leave the chat and return to the terminal.</span></div></div></section><section class="slide " data-title="What does 2B mean?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   MODEL SIZE</p><h2>What does 2B mean?</h2><div class="lesson"><p>In the terminal, after leaving chat with /bye, inspect the model.</p><div class="window term"><div class="cap">Terminal</div><pre class="sample cl">ollama show qwen3.5:2b</pre></div><div class="item"><b>2B</b><span>About two billion learned values in the language model. These came from training.</span></div><div class="item"><b>Settings</b><span>You can change how Ollama chooses the next token without training the model again.</span></div></div></section><section class="slide " data-title="Which settings should I change?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   MODEL SETTINGS</p><h2>Which settings should I change?</h2><div class="lesson"><p>These are the default settings of qwen3.5:2b. You can check them using /show parameters.</p><div class="window out"><div class="cap">Output</div><pre class="sample cl">temperature        1
+top_k             20
+top_p              0.95
+presence_penalty   1.5</pre></div><p>For coding, start by changing just one setting. Type this in the chat.</p><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">/set parameter temperature 0.3</pre></div></div></section><section class="slide " data-title="What does /clear remove?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   CONTEXT</p><h2>What does /clear remove?</h2><div class="lesson"><p>Try these messages in one chat. The replies below come from a single run.</p><div class="duo"><div><div class="window ask"><div class="cap">Before /clear · Two messages</div><pre class="sample cl">Remember this word: tulip. Reply OK.
+Repeat the word I asked you to remember.</pre></div><div class="window out f"><div class="cap">Recorded output · Qwen3.5:2b</div><pre class="sample cl">OK
+Tulip</pre></div></div><div><div class="window ask"><div class="cap">Clear context · Then ask again</div><pre class="sample cl">/clear
+Repeat the word I asked you to remember.</pre></div><div class="window out f"><div class="cap">Recorded output · Qwen3.5:2b</div><pre class="sample cl">I asked you to remember.</pre></div></div></div><div class="answer f">After /clear, the earlier message is out of context. Your settings stay in this session. A new reply can vary.</div></div></section><section class="slide " data-title="What can a seed repeat?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   EXPERIMENT</p><h2>What can a seed repeat?</h2><div class="lesson"><p>A seed sets the starting point for random choices. In a new chat, repeat these two lines three times. Record each reply.</p><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">/clear
+Suggest one name for a cat.</pre></div><p>Set a seed once. Repeat the same two lines three more times. Then change “cat” to “dog”.</p><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">/set parameter seed 42</pre></div><div class="answer f">A fixed seed can help repeat a result for the same input and settings. Identical replies can also happen by chance. Exit with /bye.</div></div></section><section class="slide " data-title="Repetition and length" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   OTHER SETTINGS</p><h2>Repetition and length</h2><div class="lesson"><div class="item"><b>presence_penalty</b><span>A positive value discourages tokens already used in the recent text. Code often needs repeated names.</span></div><div class="item"><b>num_predict</b><span>Limits the number of generated tokens. A small limit can cut a function in half.</span></div><div class="item"><b>stop</b><span>Ends generation when a chosen text sequence appears. That sequence might occur inside valid code.</span></div><div class="answer f">For this exercise, leave these settings alone.</div></div></section><section class="slide " data-title="A reply can end too early" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   SIMULATION · LENGTH</p><h2>A reply can end too early</h2><div class="lesson"><p>num_predict sets a maximum number of generated tokens. These examples show two possible stopping points.</p><div class="window py"><div class="cap">Short limit · Missing the expression</div><pre class="sample cl"><span class="kw">def</span> add(a, b):
+    <span class="kw">return</span></pre></div><div class="window py f"><div class="cap">Enough room to finish</div><pre class="sample cl"><span class="kw">def</span> add(a, b):
+    <span class="kw">return</span> a + b</pre></div><div class="answer f">A bare return is valid Python, but it returns None. A longer limit allows more text without guaranteeing a correct answer.</div></div></section><section class="slide " data-title="Why can repetition be useful?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   SIMULATION · REPETITION</p><h2>Why can repetition be useful?</h2><div class="lesson"><p>A positive presence penalty can lower the chance of reusing a recent token.</p><div class="window out"><div class="cap">Illustrative scores · Recently used “total”</div><pre class="sample cl">Before     total   ████████     other   ██</pre></div><div class="window out f"><div class="cap">Same example · Positive penalty</div><pre class="sample cl">After      total   █████        other   ██</pre></div><div class="answer f">Repeating a variable name is often necessary in Python. Leave this setting alone when starting out.</div></div></section><section class="slide " data-title="Could a confident answer be wrong?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   CHECKING CLAIMS</p><h2>Could a confident answer be wrong?</h2><div class="lesson"><div class="window ask"><div class="cap">You → Ollama</div><pre class="sample cl">Who won the 1987 Nobel Prize in cheese chemistry?</pre></div><div class="window out"><div class="cap">Recorded output · Qwen3.5:2b · First excerpt</div><pre class="sample cl">There is no such thing as a &quot;Nobel Prize in cheese chemistry.&quot;</pre></div><div class="window out f"><div class="cap">Recorded output · Qwen3.5:2b · Second excerpt</div><pre class="sample cl">The **Nobel Prize** is awarded exclusively by the **Swedish Academy**</pre></div><div class="answer f">The first statement is correct. The second is false. The Swedish Academy selects the literature laureates. The Royal Swedish Academy of Sciences selects the chemistry laureates.</div><p>Verify each claim separately, even when the answer starts well.</p></div></section><section class="slide " data-title="Extra debugging exercise — Finding the missing number" data-ch="4" data-opt="1" id="avgSlide" data-steps="7"><p class="kick">OPTIONAL · SELF-STUDY   /   STANDALONE EXERCISE · PRESS →</p><h2>Extra debugging exercise — Finding the missing number</h2>
+
+
+<div class="avg">
+<div class="lane">
+<div class="prompt" style="font-size:18px">Find the bug. For the non-empty list [10, 20, 30], I expect 20.0.</div>
+<pre class="term md code"><span class="ln" data-l="1">def average(numbers):</span><span class="ln" data-l="2">    total = 0</span><span class="ln" data-l="3">    for i in range(<span class="fixme">1</span>, len(numbers)):</span><span class="ln" data-l="4">        total += numbers[i]</span><span class="ln" data-l="5">    return total / len(numbers)</span><span class="ln" data-l="6"></span><span class="ln" data-l="7">print(average([10, 20, 30]))  <span class="y"># expected 20.0</span></span></pre>
+
+</div>
+<div class="lane">
+<span class="lab">numbers</span>
+<div class="boxes"><div data-b="0"><div class="v">10</div><div class="ix">[0]</div></div><div data-b="1"><div class="v">20</div><div class="ix">[1]</div></div><div data-b="2"><div class="v">30</div><div class="ix">[2]</div></div></div>
+<dl class="state"><dt>i</dt><dd class="si">–</dd><dt>total</dt><dd class="st2 big">–</dd><dt>returns</dt><dd class="sr big">–</dd></dl>
+<p class="cap2 avg-cap"></p>
+<div class="said2 f" data-step="6">Python starts counting positions at 0. Start the loop there too.</div>
+</div>
+</div>
+</section><section class="slide practiceintro" data-title="Testing the functions we built together" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   PYTHON PRACTICE</p><h2>Testing the functions we built together</h2><div class="lesson"><p>Start with words and count_long, then check how report uses both. Finish with the count_letter exercise.</p><p>Each example includes the code you need. Copy it into a blank Python editor, predict the output and run it.</p></div></section><section class="slide practice" data-title="Testing words()" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   PYTHON · FROM SLIDE 23</p><h2>Testing words()</h2><div class="lesson"><div class="duo"><div><div class="window reply"><div class="cap">Qwen · Slide 23</div><pre class="sample cl"><span class="kw">def</span> words(text):
+    <span class="kw">return</span> text.split()</pre></div></div><div><div class="window py"><div class="cap">Our test · Compare result and expected</div><pre class="sample cl"><span class="kw">def</span> test_words(text, expected):
+    result = words(text)
+    <span class="kw">if</span> expected == result:
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="kw">False</span></pre></div><p>What does split() do with extra spaces?</p></div></div><div class="runrow"><div class="window py"><div class="cap">Run these calls after the definitions</div><pre class="sample cl">print(test_words(<span class="str">&quot;a blue moon&quot;</span>, [<span class="str">&quot;a&quot;</span>, <span class="str">&quot;blue&quot;</span>, <span class="str">&quot;moon&quot;</span>]))
+print(test_words(<span class="str">&quot;  blue   moon &quot;</span>, [<span class="str">&quot;blue&quot;</span>, <span class="str">&quot;moon&quot;</span>]))
+print(test_words(<span class="str">&quot;&quot;</span>, []))</pre></div><div class="window out f"><div class="cap">Expected output</div><pre class="sample cl">True
+True
+True</pre></div></div><div class="copyrow"><button class="copyall">Copy complete Python example</button><span>Predict the output, then press → to check.</span></div></div></section><section class="slide practice" data-title="Testing count_long()" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   PYTHON · FROM SLIDE 24</p><h2>Testing count_long()</h2><div class="lesson"><div class="duo"><div><div class="window reply"><div class="cap">Qwen · Slide 24</div><pre class="sample cl"><span class="kw">def</span> count_long(items):
+    total = <span class="num">0</span>
+    <span class="kw">for</span> word <span class="kw">in</span> items:
+        <span class="kw">if</span> len(word) &gt;= <span class="num">4</span>:
+            total += <span class="num">1</span>
+    <span class="kw">return</span> total</pre></div></div><div><div class="window py"><div class="cap">Our test · Compare result and expected</div><pre class="sample cl"><span class="kw">def</span> test_count_long(items, expected):
+    result = count_long(items)
+    <span class="kw">if</span> expected == result:
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="kw">False</span></pre></div><p>Do four letters count? What about repeated words?</p></div></div><div class="runrow"><div class="window py"><div class="cap">Run these calls after the definitions</div><pre class="sample cl">print(test_count_long([<span class="str">&quot;sun&quot;</span>, <span class="str">&quot;moon&quot;</span>], <span class="num">1</span>))
+print(test_count_long([<span class="str">&quot;blue&quot;</span>, <span class="str">&quot;blue&quot;</span>], <span class="num">2</span>))
+print(test_count_long([], <span class="num">0</span>))</pre></div><div class="window out f"><div class="cap">Expected output</div><pre class="sample cl">True
+True
+True</pre></div></div><div class="copyrow"><button class="copyall">Copy complete Python example</button><span>Predict the output, then press → to check.</span></div></div></section><section class="slide practice combined" data-title="Testing report()" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   PYTHON · FROM SLIDE 25</p><h2>Testing report()</h2><div class="lesson"><div class="duo"><div><div class="window reply"><div class="cap">Qwen · Slides 23–25</div><pre class="sample cl"><span class="kw">def</span> words(text):
+    <span class="kw">return</span> text.split()
+
+<span class="kw">def</span> count_long(items):
+    total = <span class="num">0</span>
+    <span class="kw">for</span> word <span class="kw">in</span> items:
+        <span class="kw">if</span> len(word) &gt;= <span class="num">4</span>:
+            total += <span class="num">1</span>
+    <span class="kw">return</span> total
+
+<span class="kw">def</span> report(text):
+    items = words(text)
+    <span class="kw">return</span> count_long(items)</pre></div></div><div><div class="window py"><div class="cap">Our test · Compare result and expected</div><pre class="sample cl"><span class="kw">def</span> test_report(text, expected):
+    result = report(text)
+    <span class="kw">if</span> expected == result:
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="kw">False</span></pre></div><p>Both helpers are included. Run all three definitions.</p></div></div><div class="runrow"><div class="window py"><div class="cap">Run these calls after the definitions</div><pre class="sample cl">print(test_report(<span class="str">&quot;a blue moon&quot;</span>, <span class="num">2</span>))
+print(test_report(<span class="str">&quot;sun&quot;</span>, <span class="num">0</span>))
+print(test_report(<span class="str">&quot;&quot;</span>, <span class="num">0</span>))</pre></div><div class="window out f"><div class="cap">Expected output</div><pre class="sample cl">True
+True
+True</pre></div></div><div class="copyrow"><button class="copyall">Copy complete Python example</button><span>Predict the output, then press → to check.</span></div></div></section><section class="slide " data-title="One possible solution" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   YOUR TURN · SOLUTION</p><h2>One possible solution</h2><div class="lesson"><div class="window py"><div class="cap">Python editor</div><pre class="sample cl"><span class="kw">def</span> count_letter(text, letter):
+    total = <span class="num">0</span>
+    <span class="kw">for</span> c <span class="kw">in</span> text:
+        <span class="kw">if</span> c.lower() == letter.lower():
+            total = total + <span class="num">1</span>
+    <span class="kw">return</span> total</pre></div><div class="answer f">What would happen if we removed both calls to lower()?</div></div></section><section class="slide practice" data-title="Testing count_letter()" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   PYTHON · FROM SLIDE 27</p><h2>Testing count_letter()</h2><div class="lesson"><div class="duo"><div><div class="window reply"><div class="cap">Our solution · Slide 47</div><pre class="sample cl"><span class="kw">def</span> count_letter(text, letter):
+    total = <span class="num">0</span>
+    <span class="kw">for</span> c <span class="kw">in</span> text:
+        <span class="kw">if</span> c.lower() == letter.lower():
+            total = total + <span class="num">1</span>
+    <span class="kw">return</span> total</pre></div></div><div><div class="window py"><div class="cap">Our test · Compare result and expected</div><pre class="sample cl"><span class="kw">def</span> test_count_letter(text, letter, expected):
+    result = count_letter(text, letter)
+    <span class="kw">if</span> expected == result:
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="kw">False</span></pre></div><p>Does an uppercase S match a lowercase s?</p></div></div><div class="runrow"><div class="window py"><div class="cap">Run these calls after the definitions</div><pre class="sample cl">print(test_count_letter(<span class="str">&quot;Mississippi&quot;</span>, <span class="str">&quot;s&quot;</span>, <span class="num">4</span>))
+print(test_count_letter(<span class="str">&quot;Sun&quot;</span>, <span class="str">&quot;s&quot;</span>, <span class="num">1</span>))
+print(test_count_letter(<span class="str">&quot;&quot;</span>, <span class="str">&quot;s&quot;</span>, <span class="num">0</span>))</pre></div><div class="window out f"><div class="cap">Expected output</div><pre class="sample cl">True
+True
+True</pre></div></div><div class="copyrow"><button class="copyall">Copy complete Python example</button><span>Predict the output, then press → to check.</span></div></div></section><section class="slide " data-title="If you get stuck" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   TROUBLESHOOTING</p><h2>If you get stuck</h2><div class="lesson"><div class="item"><b>The chat is closed</b><span>In the terminal, type ollama run qwen3.5:2b --think=false and press Enter. Set the temperature in the new chat.</span></div><div class="item"><b>Python shows NameError</b><span>Check the spelling. Make sure the function definition runs before the test calls it.</span></div><div class="item"><b>A test prints False</b><span>Compare the actual and expected values. Give the model that exact example.</span></div><div class="item"><b>The answer stops early</b><span>Check for a small num_predict limit. Try a fresh chat with a smaller request.</span></div><button class="jump" data-jump="30">Optional reading  ↗</button></div></section><section class="slide contextdemo" data-title="How much fits? How much can it write?" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   TOKEN LIMITS · PRESS →</p><h2>How much fits? How much can it write?</h2><div class="lesson"><div class="item"><b>num_ctx = 4096</b><span>The context window holds up to 4,096 tokens at once, including the reply so far.</span></div><div class="item"><b>num_predict = 500</b><span>The reply can use up to 500 new tokens. It may finish earlier.</span></div><div class="ctxline"><b>4,096 tokens in total</b><span>Example settings</span></div><div class="ctxbar"><span class="f">2,000</span><span class="f">500</span><span class="f">500</span><span class="f">1,096</span></div><div class="ctxbar keyctx"><span>Instructions + history</span><span>Prompt</span><span>Reply</span><span>Unused space</span></div><div class="answer f">The reply has reached its limit. Even with 1,096 tokens of space left, generation stops.</div></div></section><section class="slide " data-title="Top P and Min P" data-ch="4" data-opt="1"><p class="kick">OPTIONAL · SELF-STUDY   /   COMPARE · ONE FILTER AT A TIME</p><h2>Top P and Min P</h2><div class="lesson"><div class="window out"><div class="cap">Four possible next tokens · Simulation</div><pre class="sample cl">Luna   50%       Milo   30%       Max   15%       Pip   5%</pre></div><div class="item"><b>top_p = 0.80</b><span>Add probabilities from largest to smallest until you reach 80%. Luna and Milo give 50% + 30% = 80%.</span></div><div class="item"><b>min_p = 0.20</b><span>Multiply the highest probability by 0.20. The cutoff is 50% × 0.20 = 10%. Keep every option at or above 10%.</span></div><div class="answer f">Top P keeps Luna and Milo. Min P also keeps Max. Lower top_p or raise min_p to narrow the list.</div><button class="jump" data-jump="12">Try slide 12  →  Select Min P</button></div></section><nav id="bar" aria-label="Slide controls"><button id="homework" title="Optional reading (O)">Optional [O]</button>
+  <div id="prog"></div>
+  <button type="button" id="prev" aria-label="Previous">‹</button>
+  <a href="#" data-ch="0">Opening</a>
+  <a href="#" data-ch="1">Ollama</a>
+  <a href="#" data-ch="2">Parameters</a>
+  <a href="#" data-ch="3">Mistakes</a>
+  <a href="#" data-ch="4">Code</a>
+  <a href="#" data-ch="5">Wrap-up</a>
+  <a id="count"></a>
+  <button type="button" id="next" aria-label="Next" style="border-right:0;border-left:1px solid var(--rule)">›</button>
+</nav>
+</main>
+</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...document.querySelectorAll('.slide')];
+  const chLinks=[...document.querySelectorAll('#bar a[data-ch]')];
+  const count=document.getElementById('count');
+  const seen=new Set();
+  let cur=0, step=0, lastCur=-1;
+
+  // toast
+  const toastEl=document.getElementById('toast');let tT=null;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),3200);}
+
+  chLinks.forEach(a=>{const i=slides.findIndex(s=>s.dataset.ch===a.dataset.ch);a.href='#'+(i+1);a.addEventListener('click',e=>{e.preventDefault();go(i);});});
+
+  function fit(){
+    const box={w:innerWidth,h:innerHeight};
+    deck.style.transform='scale('+Math.max(.1,Math.min(box.w/1280,box.h/720))+')';
+  }
+  const frags=i=>[...slides[i].querySelectorAll('.f')];
+  function nfr(i){const s=slides[i];if(s.dataset.steps)return +s.dataset.steps;const fs=frags(i);return fs.some(f=>f.dataset.step)?Math.max(0,...fs.map(f=>+f.dataset.step||0)):fs.length;}
+  function render(){
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    const S=slides[cur];
+    {const fs=frags(cur),st=fs.some(f=>f.dataset.step);fs.forEach((f,k)=>{f.classList.toggle('shown',st?(+f.dataset.step||0)<=step:k<step);});}
+    S.querySelectorAll('[data-on]').forEach(el=>{const on=+el.dataset.on,off=el.dataset.off?+el.dataset.off:1e9;el.classList.toggle('lit',step>=on&&step<off);});
+    S.querySelectorAll('[data-hide]').forEach(el=>el.classList.toggle('gone',step>=+el.dataset.hide));
+    const entered=lastCur!==cur; if(entered&&lastCur>=0) slides[lastCur].dispatchEvent(new CustomEvent('leave')); lastCur=cur;
+    const ch=S.dataset.ch; seen.add(ch);
+    chLinks.forEach(a=>{const h=a.dataset.ch===ch;a.classList.toggle('here',h);a.classList.toggle('seen',seen.has(a.dataset.ch)&&!h);h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');});
+    count.textContent=(cur+1)+' / '+slides.length+(nfr(cur)?' · '+step+'/'+nfr(cur)+' →':'');
+    if(S.classList.contains('trace'))S.querySelectorAll('.linecode').forEach((el,i)=>el.classList.toggle('spot',step>0&&[0,7,0,1,2,5][step]===i));
+    document.getElementById('homework').textContent=cur===29?'Class [O]':'Optional [O]';
+    document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+    try{if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));}catch(e){}
+    S.dispatchEvent(new CustomEvent('slidestep',{detail:{step,entered}}));
+  }
+  function go(i,s){cur=Math.max(0,Math.min(slides.length-1,i));step=s||0;render();}
+  function next(){const n=nfr(cur);if(step<n){step++;render();}else if(cur<slides.length-1){cur=cur+1;step=0;render();}}
+  function prev(){if(step>0){step--;render();}else if(cur>0){cur=cur-1;step=nfr(cur);render();}}
+  function fromHash(){const n=parseInt(location.hash.slice(1),10);return isNaN(n)?0:n-1;}
+
+  addEventListener('resize',fit);
+  addEventListener('hashchange',()=>{const i=fromHash();if(i!==cur)go(i);});
+
+  function toggleBlack(){document.body.classList.toggle('blackout');}
+
+  document.addEventListener('keydown',e=>{
+    if(e.target.type==='range'&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return; if(e.target.type!=='range'&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')){if(e.key==='Escape')e.target.blur();return;}
+    if(e.target.closest&&e.target.closest('button,summary')&&(e.key===' '||e.key==='Enter'))return;
+    const k=e.key;if((k==='o'||k==='O')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();go(cur===29?28:29);return;}
+    if(['Enter','ArrowRight','PageDown',' ','ArrowDown'].includes(k)){e.preventDefault();next();}
+    else if(['ArrowLeft','PageUp','ArrowUp'].includes(k)){e.preventDefault();prev();}
+    else if(k==='Home'){go(0);} else if(k==='End'){go(slides.length-1);}
+    else if(k==='b'||k==='B'||k==='.'){toggleBlack();}
+    else if(k==='f'||k==='F'){try{if(!document.fullscreenElement){const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>toast('Full screen is not available here.'));}else document.exitFullscreen();}catch(err){}}
+    
+  });
+  document.getElementById('homework').onclick=e=>{e.currentTarget.blur();go(cur===29?28:29)};
+  deck.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{btn.blur();go(+btn.dataset.jump-1)});
+  deck.querySelectorAll('.copyall').forEach(button=>button.onclick=async()=>{
+    button.blur();
+    const text=[...button.closest('.practice').querySelectorAll('.duo pre,.runrow .py pre')].map(x=>x.textContent).join(String.fromCharCode(10,10));
+    try{await navigator.clipboard.writeText(text);button.textContent='Copied';}
+    catch{
+      const area=document.createElement('textarea');area.value=text;
+      area.style.cssText='position:fixed;left:8%;top:12%;width:84%;height:72%;z-index:100;background:var(--panel);color:var(--ink);font:19px var(--mono);padding:20px';
+      area.readOnly=true;document.body.append(area);area.select();
+      let done=false;try{done=document.execCommand('copy')}catch{}
+      if(done){area.remove();button.textContent='Copied'}
+      else{button.textContent='Press Ctrl+C or ⌘C, then Esc';area.onblur=()=>area.remove();area.onkeydown=e=>{if(e.key==='Escape')area.remove()}}
+    }
+    setTimeout(()=>button.textContent='Copy complete Python example',3200)
+  });
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('next').onclick=next;
+  document.querySelectorAll('[data-go="next"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();next();}));
+  let tx=null;
+  document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{if(e.target.closest('#filterLab')){tx=null;return}if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;});
+
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // 1. next-token prediction, one token per click
+  deck.addEventListener('click',e=>{
+ if(e.target.closest('button,input,a,nav,label,.ctl,pre')||getSelection().toString())return;
+ if(e.clientX<innerWidth*.32)prev();else next();
+});
+const ntp=document.getElementById('ntpSlide');
+  if(ntp){
+    const sent=ntp.querySelector('.sent'),list=ntp.querySelector('.cands .list'),cap=ntp.querySelector('.ntp-cap');
+    // a leading space is part of the token, as in real tokenizers; punctuation has none
+    const base=['average',' =',' sum','(','numbers',')',' /'];
+    const S=[
+      {c:[[' len',.78],[' 2',.07],[' max',.05],[' float',.04],[' count',.03]],p:0},
+      {c:[['(',.95],['()',.02],['.',.01],['[',.01],[' (',.01]],p:0},
+      {c:[['numbers',.92],['nums',.03],['num',.02],['list',.01],['x',.01]],p:0},
+      {c:[[')',.94],['))',.03],[' )',.01],['),',.01],[')[',.01]],p:0},
+      {c:[['⏎',.88],[' +',.04],[' *',.03],[' if',.02],[' #',.02]],p:0}];
+    const tokHTML=(t,cls)=>(t[0]===' '?' ':'')+'<span class="tk'+cls+'">'+esc(t.trim())+'</span>';
+    function draw(st){
+      const n=Math.min(st,S.length);
+      const toks=base.concat(S.slice(0,n).map(s=>s.c[s.p][0]));
+      sent.innerHTML=toks.map((t,k)=>tokHTML(t,k===toks.length-1&&n>0?' new':'')).join('')+(n<S.length?' <span class="caret"></span>':'');
+      const s=S[Math.min(Math.max(n-1,0),S.length-1)];
+      if(n===0){list.innerHTML=S[0].c.map(c=>'<div class="cand"><span class="w">'+esc(c[0].trim())+'</span><span class="bg"><i style="width:0"></i></span><span class="pc">?</span></div>').join('');cap.textContent='Press → : the model scores every possible next token.';return;}
+      list.innerHTML=s.c.map((c,k)=>'<div class="cand'+(k===s.p?' pick':'')+'"><span class="w">'+esc(c[0].trim())+'</span><span class="bg"><i style="width:0"></i></span><span class="pc">'+Math.round(c[1]*100)+'%</span></div>').join('');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelectorAll('.cand').forEach((d,k)=>d.querySelector('i').style.width=(s.c[k][1]*100)+'%')));
+      cap.textContent=n<S.length?'Chosen: "'+s.c[s.p][0].trim()+'". It is added to the text, and the next prediction uses this context.':'"⏎", a new line, ends the statement. Five predictions, five tokens.';
+    }
+    ntp.addEventListener('slidestep',e=>draw(e.detail.step));
+  }
+
+  const lab=document.getElementById('labSlide');
+  {
+    const $=id=>document.getElementById(id);
+    const names=['Luna','Milo','Max','Pip'],base=[.5,.3,.15,.05];
+    const t=$('lt'),k=$('lk'),p=$('lp'),m=$('lm'),panel=$('filterLab'),toggle=$('reveal');
+    const meter='<div class="meter"><div class="track"><i></i></div><span></span></div>';
+    $('choices').innerHTML=names.map(name=>'<div class="line"><span class="name">'+name+'</span>'+meter+'<span class="sum"></span><div class="last"></div></div>').join('');
+    const rows=[...$('choices').children];
+    let opened=false,results=[],final=[];
+    const pct=x=>x>0&&x<.0005?'&lt;0.1%':x<.999999999999&&x>.9995?'&gt;99.9%':+(100*x).toFixed(1)+'%';
+    function paint(local){
+      const T=+t.value,K=+k.value,P=+p.value,M=+m.value;
+      $('lmv').value=M.toFixed(2);
+      $('ltv').value=T.toFixed(1);$('lkv').value=K===4?'4 (all)':K;$('lpv').value=P.toFixed(2);
+      const weights=base.map((v,i)=>T===0?Number(i===0):Math.pow(v/base[0],1/T));
+      const total=weights.reduce((a,b)=>a+b,0),original=weights.map(w=>w/total);
+      const pool=original.slice(0,K).reduce((a,b)=>a+b,0);
+      const threshold=original[0]*M,solo=mode==='Min P';
+      panel.classList.toggle('threshold',solo||M>0);
+      panel.style.setProperty('--cutoff',threshold*100+'%');
+      panel.querySelector('.hdr span:nth-child(3)').textContent=solo?'Cutoff':'Running total';
+      let count=0,mass=0;
+      while(count<K&&original[count]>0&&original[count]>=threshold*(1-1e-12)&&(P===1||mass+1e-12<P*pool))mass+=original[count++];
+      final=original.map((v,i)=>i<count?v/mass:0);
+      panel.classList.toggle('open',opened);
+      toggle.textContent=opened?'Hide':'Show final probabilities';
+      toggle.setAttribute('aria-expanded',opened);
+      let running=0;
+      rows.forEach((row,i)=>{
+        const x=original[i],keep=i<count;
+        running+=x;
+        row.classList.toggle('excluded',!keep);
+        row.classList.toggle('cut',!solo&&i===count-1&&count<4);
+        row.querySelector('i').style.width=x*100+'%';
+        row.querySelector('.meter span').innerHTML=pct(x);
+        row.querySelector('.sum').innerHTML=solo?pct(threshold):!x?'0 chance':i>=K?'out by k':pct(running/pool);
+        const end=row.querySelector('.last');
+        if(!opened){end.replaceChildren();return}
+        if(!keep){end.textContent='Excluded';return}
+        if(!end.querySelector('i')){
+          end.innerHTML=meter;
+          end.querySelector('i').style.width=x*100+'%';
+          end.offsetWidth;
+        }
+        end.querySelector('i').style.width=final[i]*100+'%';
+        end.querySelector('.meter span').innerHTML=pct(final[i]);
+      });
+      const explanation=solo?'Cutoff = '+pct(original[0])+' × '+M.toFixed(2)+' = '+pct(threshold)+'. Keep options at or above this line.':
+        M>0?'Top K → Top P → Min P. The vertical line marks '+pct(threshold)+'.':
+        mode==='Top K'?'Keep up to '+K+' leading choices.':
+        mode==='Temperature'&&T>0?'Lower the temperature to favour the leading choice.':
+        T===0?'At zero temperature only the leading choice remains.':
+        K<4?'Running totals use the top '+K+' as 100%. Target '+pct(P)+', reached '+pct(mass/pool)+'.':
+        'Target '+pct(P)+'. Stop at '+names[count-1]+' with '+pct(mass)+'.';
+      panel.querySelector('.status').innerHTML='<b>'+count+' of 4 kept</b> &nbsp; '+explanation+'<br>'+
+        (opened?'The remaining '+pct(mass)+' is rescaled to 100%. Luna gets '+pct(original[0])+' ÷ '+pct(mass)+' = '+pct(final[0])+'.':
+        'Kept names cover '+pct(mass)+' of the original probability. Only temperature changes the original bars.');
+      panel.querySelector('.results').innerHTML=results.map(i=>'<span>'+names[i]+'</span>').join('');
+      
+    }
+    let mode='Temperature';
+    const selectors=[...panel.querySelectorAll('.modes button')];
+    function modeUI(){
+      selectors.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===mode)));
+      [t,k,p,m].forEach((el,i)=>el.disabled=mode!=='All together'&&mode!==selectors[i].textContent);
+    }
+    function reset(local){
+      modeUI();m.value=mode==='Min P'?.2:0;t.value=1;k.value=mode==='Top K'?2:4;p.value=mode==='Top P'||mode==='All together'?.8:1;
+      opened=false;results=[];paint(local);
+    }
+    selectors.forEach(btn=>btn.onclick=()=>{mode=btn.textContent;btn.blur();reset(true)});
+
+    [t,k,p,m].forEach(el=>el.addEventListener('input',()=>{results=[];paint(true)}));
+    [t,k,p].forEach(el=>el.addEventListener('pointerup',()=>el.blur()));$('restart').onclick=e=>{e.currentTarget.blur();reset(true)};
+    toggle.onclick=()=>{toggle.blur();opened=!opened;paint(true)};
+    panel.querySelector('.drawbtn').onclick=e=>{
+      e.currentTarget.blur();
+      results=Array.from({length:5},()=>{let u=Math.random();for(let i=0;i<4;i++){u-=final[i];if(u<0)return i}return final.findLastIndex(x=>x>0)});
+      paint(true);
+    };
+    
+    lab.addEventListener('slidestep',e=>{if(e.detail.entered){mode='Temperature';reset(false)}});
+    reset(false);
+  }
+
+  // ---------- v2: execution traces ----------
+  const av=document.getElementById('avgSlide');
+  if(av){
+    const L=[...av.querySelectorAll('.code .ln')],bx=[...av.querySelectorAll('.boxes > div')];
+    const si=av.querySelector('.si'),stt=av.querySelector('.st2'),sr=av.querySelector('.sr'),cap=av.querySelector('.avg-cap'),fx=av.querySelector('.fixme');
+    const S=[
+      {l:[],i:'–',t:'–',r:'–',read:[],skip:[],c:'Press → to run average([10, 20, 30]) one step at a time.'},
+      {l:[2],i:'–',t:'0',r:'–',read:[],skip:[],c:'total starts at 0.'},
+      {l:[3,4],i:'1',t:'20',r:'–',read:[1],skip:[],c:'range(1, 3) starts at i = 1: it reads numbers[1] = 20.'},
+      {l:[3,4],i:'2',t:'50',r:'–',read:[1,2],skip:[],c:'i = 2: it adds numbers[2] = 30. total = 50.'},
+      {l:[3],i:'–',t:'50',r:'–',read:[1,2],skip:[0],c:'The loop ends. numbers[0] = 10 was never read.'},
+      {l:[5],i:'–',t:'50',r:'16.666666666666668',bad:1,read:[1,2],skip:[0],c:'50 / 3: not the expected 20.0.'},
+      {l:[3],i:'–',t:'50',r:'16.666666666666668',bad:1,read:[1,2],skip:[0],c:'Look at the starting position in range().'},
+      {l:[3,5],i:'–',t:'60',r:'20.0',ok:1,read:[0,1,2],skip:[],fix:1,c:'Fixed: range(0, len(numbers)) reads all three. 60 / 3 = 20.0.'}];
+    function draw(st){const s=S[Math.min(st,S.length-1)];
+      L.forEach(l=>l.classList.toggle('on',s.l.includes(+l.dataset.l)));
+      bx.forEach((b,k)=>{b.classList.toggle('read',s.read.includes(k));b.classList.toggle('skip',s.skip.includes(k));});
+      si.textContent=s.i;stt.textContent=s.t;sr.textContent=s.r;sr.className='sr big'+(s.bad?' bad':'')+(s.ok?' ok':'');
+      fx.textContent=s.fix?'0':'1';fx.classList.toggle('fixed',!!s.fix);cap.textContent=s.c;}
+    av.addEventListener('slidestep',e=>draw(e.detail.step));
+  }
+
+  // print-only fallback: show everything when printing
+  fit(); go(fromHash(), 0);
+})();
+</script>
+<script>
+const toggle=document.querySelector('#theme');
+if(toggle){
+function change(light){document.documentElement.classList.toggle('light',light);toggle.textContent=light?'Dark [L]':'Light [L]';try{localStorage.qwenLight=light?'1':'0'}catch{}}
+toggle.onclick=()=>{change(!document.documentElement.classList.contains('light'));toggle.blur()};
+try{change(localStorage.qwenLight==='1')}catch{change(false)}
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='l'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input'))toggle.click()})
+}
+function adjust(){
+ const slide=document.querySelector('.active.slide'),box=slide?.querySelector('.lesson');
+ if(!box)return;
+ if(box.dataset.fit)return;box.dataset.fit='1';box.style.zoom=1;
+ const room=()=>slide.offsetHeight-box.offsetTop-30;
+ if(box.offsetHeight>room()+1)box.classList.add('dense');
+ if(box.offsetHeight>room()+1)box.style.zoom=(room()-6)/box.offsetHeight;
+}
+new MutationObserver(adjust).observe(document.getElementById('deck'),{attributes:true,attributeFilter:['class'],subtree:true});
+adjust();
+</script></body>
+</html>

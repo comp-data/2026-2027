@@ -197,6 +197,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     - solutions: [1](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-26), [2](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-27), [3](https://thinkcompute.github.io/part-4-exercises.html#part-4-ex-28)
     <hr />
 24. [18/12/26, *wor*] Workshop
+    - slides on Qwen: [HTML](https://thinkcompute.github.io/t01-coding_qwen_slides.html)
     <hr />
 
 
