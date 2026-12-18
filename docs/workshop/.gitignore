@@ -1,0 +1,5 @@
+__pycache__
+00_*.*
+boards/
+support/
+hero*.py

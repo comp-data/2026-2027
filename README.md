@@ -198,6 +198,7 @@ The official book of the course, <cite><a href="https://thinkcompute.github.io/"
     <hr />
 24. [18/12/26, *wor*] Workshop
     - slides on Qwen: [HTML](https://comp-data.github.io/2026-2027/slides/t01-coding_qwen_slides.html)
+    - website: [HTML](https://github.com/comp-data/2026-2027/tree/main/docs/workshop)
     <hr />
 
 
