@@ -104,7 +104,7 @@ In case one group want to test the code produced by its prompt, there is a speci
 * to insert the name of the imported file in the list `all_players`;
 * to run the code with `python 00_free_the_dragon.py`.
 
-There are already five distinct implementations provided by five different models using the same [prompt prepared for testing](testing-prompt.txt) purposes:
+There are already five distinct implementations provided by five different models using the same [prompt prepared for testing](https://comp-data.github.io/2026-2027/workshop/testing-prompt.txt) purposes:
 * `Qwen3.5:2b`, installed and accessed locally via Ollama;
 * `Qwen3.5:9b`, installed and accessed locally via Ollama;
 * `Apertus 1.5`, from https://lumo.ai;
