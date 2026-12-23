@@ -1,0 +1,63 @@
+# Prompt 1
+Write the Python function 'find_closest' that takes in input:
+* 'position' that is a tuple of integers containing the x-y coordinates of a point in space;
+* 'point_set' that is a set of x-y points, each defined as a tuple with x-y coordinates.
+
+Given these input parameters, the function must return the point in 'point_set' that is the closest to that defined by 'position'. You can use the Euclidean distance to compute that.
+
+The function should be provided in a way that can be easily cut and paste into a Python file. No tests or exemplar uses are needed.
+
+# Prompt 2
+Write the Python function 'next_point' that takes in input:
+* 'position' that is a tuple of integers containing the x-y coordinates of a point in space;
+* 'point_objective' that is a tuple of integers containing the x-y coordinates of a point in space;
+* 'available_points' that is the set of x-y points, each defined as a tuple with x-y coordinates, that can be used.
+
+Given these input parameters, the function address the following steps:
+1. Consider the set "closer" of the points that are adjacent of 'position' considering only the vertical and horizontal axis and that are also included in 'available_points'.
+2. Return the point in "closer" that has the minimal Euclidean distance to 'point_objective'. In case there are more than one points compliant with that request, choose one at random.
+
+The function should be provided in a way that can be easily cut and paste into a Python file. No tests or exemplar uses are needed.
+
+# Prompt 3
+Write the Python function 'extract_points' that takes in input:
+* 'lawn' that is a dictionary that contains a key-value pair with key "cells" and value a list of available cells, each identified by x-y coordinates. Each cell is defined as a dictionary having this shape: {"x": <int value of x-coordinate>, "y": <int value of y-coordinate>, "type": <the type of the cell>}. In addition, it contains also a key-value pair with key "start" and value a cell identified by an x-y coordinate identifying the starting position;
+* 'dragon_fire' that is a dictionary that contains a key-value pair with key "cells_with_fire" and value a list of available cells, each identified by x-y coordinates. Each cell is defined as a dictionary having this shape: {"x": <int value of x-coordinate>, "y": <int value of y-coordinate>, "type": <the type of the cell>}.
+
+Given these input parameters, the function address the following step:
+1. Extract the the set of x-y coordinates of all the items in the list assigned to the key "cells" in 'lawn' and assign it to variable "a". 
+2. Extract the the set of x-y coordinates of all the items in the list assigned to the key "cells_with_fire" in 'dragon_fire' and assign it to variable "b". 
+3. Obtain a new set "c" computed as the difference between "a" and "b". 
+4. Return the tuple with "a" and "c".
+
+The function should be provided in a way that can be easily cut and paste into a Python file. No tests or exemplar uses are needed.
+
+# Prompt 4
+Write the Python function 'get_last_position' that takes in input:
+* 'lawn' that is a dictionary that contains a key-value pair with key "start" and value a dictionary having this shape: {"x": <int value of x-coordinate>, "y": <int value of y-coordinate>, "type": <the type of the cell>};
+* 'diary' that is a dictionary.
+
+Given these input parameters, the function address the following step:
+1. Check if 'diary' contains the key 'last_position' and, in case it does not, add it to 'diary' specifying as value a tuple containing the 'x' and 'y' coordinates in the value assigned to the key 'start' in 'lawn'.
+2. Create a new variable "last_p" assigning to it the value of 'last_position' in 'diary'.
+3. Return "last_p".
+
+The function should be provided in a way that can be easily cut and paste into a Python file. No tests or exemplar uses are needed.
+
+
+# Prompt 5
+Write the Python function 'do_move' that takes in input:
+* 'lawn' that is a dictionary.
+* 'dragon_fire' that is a dictionary.
+* 'diary' that is a dictionary.
+
+Given these input parameters, the function address the following step:
+1. Call the function 'get_last_position' (suppose it exists, do not define it) passing as input the input parameters 'lawn' and 'diary'; 'get_last_position' returns a tuple with x-y coordinates that must be assigned to the variable "last_p".
+2. Call the function 'extract_points' (suppose it exists, do not define it) passing as input the input parameters 'lawn' and 'dragon_fire'; 'extract_points' returns a tuple of two items. The first item, which is a set, is assigned to variable "a". The second item, which is a set, is assigned to variable 'c'.
+3. If the set in 'c' includes the tuple in 'last_p' then return None.
+4. Otherwise, call the function 'find_closest' (suppose it exists, do not define it) passing as input the variables 'last_p' and 'c'; 'find_closest' returns a tuple with x-y coordinates that must be assigned to the variable 'r'.
+5. Call the function 'next_point' (suppose it exists, do not define it) passing as input the variables 'last_p', 'r' and 'a'; 'next_point' returns a tuple with x-y coordinates that must be assigned to the variable 'next_move'. 
+6. Update the dictionary in the input paramenter 'diary' assigning to the key "last_position" the value in the variable 'next_move'. 
+7. Return the variable 'next_move'.
+
+The function should be provided in a way that can be easily cut and paste into a Python file. No tests or exemplar uses are needed.

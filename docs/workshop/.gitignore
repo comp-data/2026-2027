@@ -1,5 +1,6 @@
 __pycache__
-00_*.*
-boards/
+00_*.txt
+todo.txt
+groups.xlsx
+group-prompts/
 support/
-hero*.py
