@@ -72,7 +72,7 @@ Example of a dragon’s fire:
 }
 ```
 
-To run the implementation of `do_move` returned by Qwen3.5:2b you can cut and paste the code it has developed in the file `group.py` and then you can run 
+To run the implementation of `do_move` returned by `Qwen3.5:2b` you can cut and paste the code it has developed in the file `group.py` and then you can run 
 
 ```
 python run.py
@@ -81,7 +81,7 @@ python run.py
 ## Prepare your results
 You do not have to implement the function directly but, rather, you must instruct `Qwen3.5:2b` to do that for you, by using one or more (more is better) natural language prompts to provide to the LLM. It is mandatory to use that model since, as a matter of reproducibility, I should be able to run locally, on my computer, all the prompts you created for producing the code, and then I will use that code to check if the code provided by Qwen3.5:2b works correctly.
 
-The function `do_move` must be implemented, but you can ask Qwen3.5:2b also to create additional ancillary functions that can be called directly by do_move, to organise the overall code in smaller problems to address – e.g. by asking Qwen3.5:2b to develop a different function in each prompt provided.
+The function `do_move` must be implemented, but you can ask `Qwen3.5:2b` also to create additional ancillary functions that can be called directly by do_move, to organise the overall code in smaller problems to address – e.g. by asking `Qwen3.5:2b` to develop a different function in each prompt provided.
 
 At the end, each group must send an email to the professor where are specified:
 * The name of the group
@@ -89,11 +89,11 @@ At the end, each group must send an email to the professor where are specified:
 * The TXT file containing the prompts to be provided to `Qwen3.5:2b`, following the structure of the [exemplar file](https://comp-data.github.io/2026-2027/workshop/group-prompts.txt) provided on the website.
 
 The points for the workshop will be assigned as follows:
-* 1 point will be assigned to all groups that provided a series of prompts enabling Qwen3.5:2b to develop a function that allowed Mok to avoid cheating;
-* 1 point will be assigned to all groups that provided a series of prompts enabling Qwen3.5:2b to develop a function that allowed Mok to survive in at least 30 different lawns;
-* 1 point will be assigned to all groups that provided a series of prompts enabling Qwen3.5:2b to develop a function that allowed Mok to survive in at least 90 different lawns.
+* 1 point will be assigned to all groups that provided a series of prompts enabling `Qwen3.5:2b` to develop a function that allowed Mok to avoid cheating;
+* 1 point will be assigned to all groups that provided a series of prompts enabling `Qwen3.5:2b` to develop a function that allowed Mok to survive in at least 30 different lawns;
+* 1 point will be assigned to all groups that provided a series of prompts enabling `Qwen3.5:2b` to develop a function that allowed Mok to survive in at least 90 different lawns.
 
-The full run script, which you can use to test the implementation of the function `do_move` provided by Qwen3.5:2b as a result of your prompts, will be made available before Christmas 2026, while the final results of each group will be published on 19 January 2027.
+The full run script, which you can use to test the implementation of the function `do_move` provided by `Qwen3.5:2b` as a result of your prompts, will be made available before Christmas 2026, while the final results of each group will be published on 19 January 2027.
 
 ## Final testing environment
 In case one group want to test the code produced by its prompt, there is a specific script that will be used for the overall evaluation (i.e. [`00_free_the_dragon.py`](https://comp-data.github.io/2026-2027/workshop/00_free_the_dragon.py)), which also includes 100 lawns and related dragon's fire positions. To run it, it is necessary:
