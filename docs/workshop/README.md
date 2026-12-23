@@ -107,8 +107,8 @@ In case one group want to test the code produced by its prompt, there is a speci
 There are already five distinct implementations provided by five different models using the same [prompt prepared for testing](testing-prompt.txt) purposes:
 * `Qwen3.5:2b`, installed and accessed locally via Ollama;
 * `Qwen3.5:9b`, installed and accessed locally via Ollama;
-* `Apertus 1.5`, from [https://lumo.ai]`;
-* `Lumo 2 Lite`, from [https://lumo.ai]`;
-* `Lumo 2 Max`, from [https://lumo.ai]`.
+* `Apertus 1.5`, from https://lumo.ai;
+* `Lumo 2 Lite`, from https://lumo.ai;
+* `Lumo 2 Max`, from https://lumo.ai.
 
 The only one providing a code that did not instruct Mok on how to properly survive was `Apertus 1.5`.
